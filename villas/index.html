@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alanya Villas — дві приватні вілли біля моря</title>
+<meta name="description" content="Дві приватні вілли в Аланії з басейном і видом на море. Галерея, планування, розташування, запит на перегляд.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@500;600;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#1C1917;--secondary:#44403C;--accent:#A16207;--accent-soft:#F5EBDD;
+  --bg:#FAFAF9;--fg:#0C0A09;--card:#fff;--muted:#78716C;--border:#E7E5E4;
+  --serif:'Cormorant',Georgia,serif;--sans:'Montserrat',system-ui,sans-serif;
+  --r:18px;--shadow:0 20px 50px -24px rgba(28,25,23,.35);
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--fg);background:var(--bg);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.1;letter-spacing:.01em}
+.eyebrow{font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 26px;border-radius:999px;font:600 .92rem var(--sans);text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .2s var(--ease),background .2s,color .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-gold{background:var(--accent);color:#fff}
+.btn-gold:hover{background:#8a5306}
+.btn-ghost{border-color:rgba(255,255,255,.55);color:#fff;background:rgba(255,255,255,.08);backdrop-filter:blur(8px)}
+.btn-dark{background:var(--primary);color:#fff}
+.btn svg{width:18px;height:18px}
+
+/* nav */
+.nav{position:fixed;inset:16px 0 auto;z-index:50}
+.nav .wrap{display:flex;align-items:center;gap:20px;padding:10px 12px 10px 22px;border-radius:999px;background:rgba(250,250,249,.72);backdrop-filter:blur(16px) saturate(1.4);border:1px solid rgba(255,255,255,.6);box-shadow:0 10px 30px -18px rgba(0,0,0,.4)}
+.logo{font-family:var(--serif);font-size:1.45rem;font-weight:700;text-decoration:none;letter-spacing:.04em}
+.logo span{color:var(--accent)}
+.nav-links{display:flex;gap:26px;margin-left:auto;list-style:none;padding:0}
+.nav-links a{text-decoration:none;font-size:.9rem;font-weight:500;color:var(--secondary)}
+.nav-links a:hover{color:var(--accent)}
+.lang{display:flex;border:1px solid var(--border);border-radius:999px;padding:3px;background:#fff}
+.lang button{border:0;background:none;font:600 .75rem var(--sans);min-width:40px;min-height:34px;border-radius:999px;cursor:pointer;color:var(--muted)}
+.lang button[aria-pressed=true]{background:var(--primary);color:#fff}
+.nav .btn{min-height:42px;padding:0 18px}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:grid;align-items:end;color:#fff;overflow:hidden}
+.hero .scene{position:absolute;inset:0;width:100%;height:100%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,10,9,0) 35%,rgba(12,10,9,.72))}
+.hero-content{position:relative;z-index:2;padding:0 0 9vh}
+.hero h1{font-size:clamp(2.8rem,7vw,6rem);max-width:12ch;margin:14px 0 18px}
+.hero p{max-width:46ch;font-size:1.08rem;color:rgba(255,255,255,.88)}
+.hero .eyebrow{color:#F3D9A4}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+
+.facts{display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);margin-top:-56px;position:relative;z-index:3}
+.fact{padding:26px 28px;border-left:1px solid var(--border)}
+.fact:first-child{border:0}
+.fact b{display:block;font-family:var(--serif);font-size:2.2rem;line-height:1}
+.fact span{font-size:.85rem;color:var(--muted)}
+
+section{padding:110px 0}
+.section-head{max-width:640px;margin-bottom:54px}
+.section-head h2{font-size:clamp(2.2rem,4.5vw,3.4rem);margin-top:10px}
+.section-head p{color:var(--muted);margin-top:14px}
+
+/* villas */
+.villa{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:center}
+.villa + .villa{margin-top:120px}
+.villa.flip .gallery{order:2}
+.gallery{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:12px;aspect-ratio:4/3}
+.shot{position:relative;border:0;padding:0;border-radius:14px;overflow:hidden;cursor:zoom-in;background:#ddd}
+.shot:first-child{grid-row:span 2}
+.shot svg{width:100%;height:100%;transition:transform .6s var(--ease)}
+.shot:hover svg{transform:scale(1.04)}
+.shot .tag{position:absolute;left:12px;bottom:12px;background:rgba(12,10,9,.6);color:#fff;font-size:.72rem;padding:5px 10px;border-radius:999px;backdrop-filter:blur(6px)}
+.villa h3{font-size:clamp(2rem,3.4vw,2.8rem);margin:10px 0 14px}
+.villa p{color:var(--secondary)}
+.specs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:28px 0;padding:0;list-style:none}
+.specs li{display:flex;gap:12px;align-items:center;padding:14px 16px;border:1px solid var(--border);border-radius:12px;background:var(--card);font-size:.92rem}
+.specs svg{width:22px;height:22px;color:var(--accent);flex:none}
+.price{display:flex;align-items:baseline;gap:12px;margin-bottom:24px}
+.price b{font-family:var(--serif);font-size:2.4rem}
+.price span{color:var(--muted);font-size:.88rem}
+
+/* location */
+.location{background:var(--primary);color:#fff}
+.location .section-head p{color:#D6D3D1}
+.loc-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:40px;align-items:stretch}
+.dist{list-style:none;padding:0;display:grid;gap:12px}
+.dist li{display:flex;justify-content:space-between;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+.dist b{font-family:var(--serif);font-size:1.4rem;color:#F3D9A4}
+.map{border-radius:var(--r);overflow:hidden;min-height:380px;background:#2a2522}
+.map iframe{width:100%;height:100%;min-height:380px;border:0;filter:grayscale(.3)}
+
+/* form */
+.contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:56px}
+form{background:var(--card);padding:36px;border-radius:var(--r);box-shadow:var(--shadow);display:grid;gap:18px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:grid;gap:7px;font-size:.85rem;font-weight:600;color:var(--secondary)}
+input,select,textarea{font:400 1rem var(--sans);padding:13px 14px;border:1px solid var(--border);border-radius:10px;background:#fff;color:var(--fg);min-height:48px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.err{color:#B91C1C;font-size:.8rem;font-weight:500;min-height:1em}
+[aria-invalid=true]{border-color:#B91C1C}
+.ok{display:none;padding:18px;border-radius:12px;background:#ECFDF5;color:#065F46;font-weight:500}
+.contact-list{list-style:none;padding:0;display:grid;gap:14px;margin-top:28px}
+.contact-list a{display:flex;gap:14px;align-items:center;text-decoration:none;padding:16px;border:1px solid var(--border);border-radius:14px;background:#fff;transition:border-color .2s}
+.contact-list a:hover{border-color:var(--accent)}
+.contact-list svg{width:24px;height:24px;color:var(--accent)}
+
+footer{padding:40px 0;border-top:1px solid var(--border);color:var(--muted);font-size:.85rem}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+.wa{position:fixed;right:22px;bottom:22px;z-index:60;width:60px;height:60px;border-radius:50%;background:#1FAF55;color:#fff;display:grid;place-items:center;box-shadow:0 14px 30px -10px rgba(31,175,85,.7);transition:transform .2s}
+.wa:hover{transform:scale(1.06)}
+.wa svg{width:30px;height:30px}
+
+/* lightbox */
+dialog{border:0;padding:0;background:transparent;max-width:min(1100px,94vw);width:100%}
+dialog::backdrop{background:rgba(12,10,9,.86)}
+dialog svg{width:100%;height:auto;border-radius:14px}
+.lb-close{position:absolute;top:-56px;right:0;width:48px;height:48px;border-radius:50%;border:0;background:#fff;cursor:pointer;font-size:1.4rem}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+
+@media (max-width:960px){
+  .nav-links{display:none}
+  .villa,.loc-grid,.contact-grid{grid-template-columns:1fr;gap:32px}
+  .villa.flip .gallery{order:0}
+  .facts{grid-template-columns:1fr 1fr}
+  .fact:nth-child(3){border-left:0}
+  .fact{border-top:1px solid var(--border)}
+  .fact:nth-child(-n+2){border-top:0}
+}
+@media (max-width:560px){
+  .nav .btn span{display:none}
+  .nav .wrap{gap:10px;padding-left:16px}
+  .logo{font-size:1.2rem}
+  section{padding:80px 0}
+  .row,.specs{grid-template-columns:1fr}
+  form{padding:24px}
+  .fact{padding:20px}
+  .fact b{font-size:1.8rem}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Головне меню">
+  <div class="wrap">
+    <a href="#top" class="logo">Alanya<span>·</span>Villas</a>
+    <ul class="nav-links">
+      <li><a href="#villas" data-i18n="nav.villas">Вілли</a></li>
+      <li><a href="#location" data-i18n="nav.location">Розташування</a></li>
+      <li><a href="#contact" data-i18n="nav.contact">Контакти</a></li>
+    </ul>
+    <div class="lang" role="group" aria-label="Мова">
+      <button type="button" data-lang="uk" aria-pressed="true">UA</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      <button type="button" data-lang="de" aria-pressed="false">DE</button>
+    </div>
+    <a class="btn btn-dark" href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span data-i18n="nav.cta">Запис на перегляд</span></a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <svg class="scene" data-scene="hero" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Вілла з басейном на березі моря на заході сонця"></svg>
+  <div class="wrap hero-content">
+    <p class="eyebrow" data-i18n="hero.eyebrow">Аланія · Туреччина</p>
+    <h1 data-i18n="hero.title">Дві вілли між горами і морем</h1>
+    <p data-i18n="hero.text">Приватні вілли з власним басейном, терасами на захід сонця і пляжем за кілька хвилин. Продаються напряму від власника.</p>
+    <div class="hero-cta">
+      <a class="btn btn-gold" href="#villas" data-i18n="hero.cta1">Переглянути вілли</a>
+      <a class="btn btn-ghost" href="https://wa.me/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 .9c.3.1.5.2.5.4.1.1.1.6-.1 1.2Z"/></svg><span data-i18n="hero.cta2">Написати у WhatsApp</span></a>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="facts reveal">
+    <div class="fact"><b>2</b><span data-i18n="facts.villas">приватні вілли</span></div>
+    <div class="fact"><b>650 м</b><span data-i18n="facts.sea">до моря</span></div>
+    <div class="fact"><b>12×5</b><span data-i18n="facts.pool">басейн у кожній</span></div>
+    <div class="fact"><b>2025</b><span data-i18n="facts.year">рік будівництва</span></div>
+  </div>
+</div>
+
+<main>
+<section id="villas">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow" data-i18n="villas.eyebrow">Колекція</p>
+      <h2 data-i18n="villas.title">Кожна вілла — окремий світ</h2>
+      <p data-i18n="villas.text">Натисніть на фото, щоб відкрити його на весь екран.</p>
+    </div>
+
+    <article class="villa reveal" id="aqua">
+      <div class="gallery" data-villa="aqua"></div>
+      <div>
+        <p class="eyebrow">Villa Aqua</p>
+        <h3 data-i18n="aqua.title">Панорама на море з кожної кімнати</h3>
+        <p data-i18n="aqua.text">Три рівні, скляні стіни на південь і тераса на даху з видом на фортецю Аланії. Басейн з підігрівом, літня кухня, гараж на дві машини.</p>
+        <ul class="specs">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 21V9l9-6 9 6v12"/><path d="M9 21v-6h6v6"/></svg><span><b>320 м²</b> <span data-i18n="spec.area">площа</span></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 18v-6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v6M2 18h20M6 10V6h12v4"/></svg><span><b>5</b> <span data-i18n="spec.beds">спалень</span></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 16c2 0 2 2 4 2s2-2 4-2 2 2 4 2 2-2 4-2 2 2 4 2M2 20c2 0 2 2 4 2s2-2 4-2 2 2 4 2 2-2 4-2"/><path d="M8 13V4a2 2 0 0 1 4 0M16 13V4"/></svg><span><b>12×5 м</b> <span data-i18n="spec.pool">басейн</span></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg><span><b>650 м</b> <span data-i18n="spec.sea">до пляжу</span></span></li>
+        </ul>
+        <div class="price"><b>€1 250 000</b><span data-i18n="price.note">ціна від власника</span></div>
+        <a class="btn btn-gold" href="#contact" data-pick="Villa Aqua" data-i18n="villa.cta">Запросити перегляд</a>
+      </div>
+    </article>
+
+    <article class="villa flip reveal" id="terra">
+      <div class="gallery" data-villa="terra"></div>
+      <div>
+        <p class="eyebrow">Villa Terra</p>
+        <h3 data-i18n="terra.title">Тиша саду і гори за спиною</h3>
+        <p data-i18n="terra.text">Одноповерхова вілла в середземноморському саду з оливами. Ідеальна для сім'ї: все на одному рівні, великий двір і окремий гостьовий будинок.</p>
+        <ul class="specs">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 21V9l9-6 9 6v12"/><path d="M9 21v-6h6v6"/></svg><span><b>260 м²</b> <span data-i18n="spec.area">площа</span></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 18v-6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v6M2 18h20M6 10V6h12v4"/></svg><span><b>4</b> <span data-i18n="spec.beds">спалень</span></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 21c0-5 2-9 5-12M17 21c0-5-2-9-5-12M12 9V3M9 5l3-2 3 2"/></svg><span><b>900 м²</b> <span data-i18n="spec.garden">сад</span></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg><span><b>1,2 км</b> <span data-i18n="spec.sea">до пляжу</span></span></li>
+        </ul>
+        <div class="price"><b>€890 000</b><span data-i18n="price.note">ціна від власника</span></div>
+        <a class="btn btn-gold" href="#contact" data-pick="Villa Terra" data-i18n="villa.cta">Запросити перегляд</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="location" id="location">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow" data-i18n="loc.eyebrow">Розташування</p>
+      <h2 data-i18n="loc.title">Тихий район, усе поруч</h2>
+      <p data-i18n="loc.text">Вілли стоять у районі Каргиджак, на схилі над морем. До центру Аланії 15 хвилин.</p>
+    </div>
+    <div class="loc-grid">
+      <ul class="dist reveal">
+        <li><span data-i18n="loc.beach">Пляж</span><b data-i18n="loc.beach.v">8 хв пішки</b></li>
+        <li><span data-i18n="loc.center">Центр Аланії</span><b data-i18n="loc.center.v">15 хв авто</b></li>
+        <li><span data-i18n="loc.gzp">Аеропорт Газіпаша</span><b data-i18n="loc.gzp.v">35 хв</b></li>
+        <li><span data-i18n="loc.ayt">Аеропорт Анталії</span><b data-i18n="loc.ayt.v">1 год 50 хв</b></li>
+      </ul>
+      <div class="map reveal">
+        <iframe title="Карта: Каргиджак, Аланія" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Kargicak,+Alanya&z=13&output=embed"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap contact-grid">
+    <div class="reveal">
+      <p class="eyebrow" data-i18n="c.eyebrow">Запит</p>
+      <h2 class="section-head" style="font-size:clamp(2.2rem,4.5vw,3.4rem);margin:10px 0 0" data-i18n="c.title">Домовимося про перегляд</h2>
+      <p style="color:var(--muted);margin-top:14px" data-i18n="c.text">Покажемо вілли наживо або на відеодзвінку. Відповідаємо протягом дня.</p>
+      <ul class="contact-list">
+        <li><a href="https://wa.me/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.4 7.9L3 21l1.2-4.4A9 9 0 1 1 21 12Z"/></svg><span>WhatsApp</span></a></li>
+        <li><a href="mailto:info@example.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>info@example.com</span></a></li>
+      </ul>
+    </div>
+
+    <form id="form" novalidate class="reveal">
+      <div class="row">
+        <label><span data-i18n="f.name">Ім'я</span><input name="name" autocomplete="name" required aria-describedby="e-name"><span class="err" id="e-name"></span></label>
+        <label><span data-i18n="f.phone">Телефон або e-mail</span><input name="contact" autocomplete="email" required aria-describedby="e-contact"><span class="err" id="e-contact"></span></label>
+      </div>
+      <label><span data-i18n="f.villa">Вілла</span>
+        <select name="villa"><option>Villa Aqua</option><option>Villa Terra</option><option data-i18n="f.both">Обидві</option></select>
+      </label>
+      <label><span data-i18n="f.msg">Повідомлення</span><textarea name="msg" rows="4" data-i18n-ph="f.msg.ph" placeholder="Зручні дати для перегляду, питання"></textarea></label>
+      <button class="btn btn-gold" type="submit" data-i18n="f.send">Надіслати запит</button>
+      <p class="ok" role="status" id="ok" data-i18n="f.ok">Дякуємо! Ми зв'яжемося з вами протягом дня.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap"><span>© 2026 Alanya Villas</span><span data-i18n="foot">Демо-сайт: замість ілюстрацій тут будуть фото власника.</span></div>
+</footer>
+
+<a class="wa" href="https://wa.me/" target="_blank" rel="noopener" aria-label="Написати у WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 .9c.3.1.5.2.5.4.1.1.1.6-.1 1.2Z"/></svg></a>
+
+<dialog id="lb" aria-label="Фото на весь екран"><div style="position:relative"><button class="lb-close" type="button" aria-label="Закрити">×</button><div id="lb-body"></div></div></dialog>
+
+<script>
+// ---------- SVG-сцени замість фото (у реальному проєкті тут фото замовника) ----------
+const P = {
+  sunset: ['#2B1B3D','#8C3B4A','#E9895B','#F6C48A'], day: ['#7FB5D6','#A9D0E6','#DCEBF2','#F4EFE6'],
+  dusk: ['#1D2B45','#3E4E73','#B8778A','#EBC39B'], olive: ['#9EC3D8','#C9E0EA','#EEF2EA','#F3EEE2'],
+};
+function scene({ sky, villa = 'modern', pool = true, w = 1600, h = 1000, label = '', dx = 0 }) {
+  const s = P[sky], id = Math.random().toString(36).slice(2, 7);
+  const sunY = sky === 'sunset' || sky === 'dusk' ? h * .52 : h * .2;
+  const modern = `
+    <rect x="${w*.38}" y="${h*.44}" width="${w*.42}" height="${h*.17}" fill="#F4F1EC"/>
+    <rect x="${w*.38}" y="${h*.44}" width="${w*.42}" height="${h*.012}" fill="#D9D2C7"/>
+    <rect x="${w*.46}" y="${h*.32}" width="${w*.26}" height="${h*.12}" fill="#EDE8E1"/>
+    <rect x="${w*.44}" y="${h*.31}" width="${w*.30}" height="${h*.012}" fill="#CFC6B8"/>
+    <rect x="${w*.48}" y="${h*.345}" width="${w*.22}" height="${h*.08}" fill="url(#gl${id})"/>
+    <rect x="${w*.41}" y="${h*.475}" width="${w*.36}" height="${h*.11}" fill="url(#gl${id})"/>
+    ${[0,1,2,3,4,5].map(i=>`<rect x="${w*(.41+i*.06)}" y="${h*.475}" width="${w*.004}" height="${h*.11}" fill="#E8E2D8"/>`).join('')}`;
+  const med = `
+    <path d="M${w*.36} ${h*.47} L${w*.52} ${h*.36} L${w*.68} ${h*.47} Z" fill="#B5643C"/>
+    <rect x="${w*.38}" y="${h*.47}" width="${w*.28}" height="${h*.15}" fill="#EFE5D6"/>
+    <path d="M${w*.62} ${h*.5} L${w*.72} ${h*.43} L${w*.82} ${h*.5} Z" fill="#A9583A"/>
+    <rect x="${w*.635}" y="${h*.5}" width="${w*.17}" height="${h*.12}" fill="#E9DDCB"/>
+    ${[0,1,2].map(i=>`<path d="M${w*(.41+i*.08)} ${h*.6} v-${h*.06} a${w*.022} ${w*.022} 0 0 1 ${w*.044} 0 v${h*.06}Z" fill="url(#gl${id})"/>`).join('')}
+    <rect x="${w*.67}" y="${h*.53}" width="${w*.1}" height="${h*.05}" fill="url(#gl${id})"/>`;
+  const olive = (x, sc) => `<g transform="translate(${x} ${h*.6}) scale(${sc})"><rect x="-6" y="-60" width="12" height="70" fill="#5B4A3A"/><ellipse cx="0" cy="-90" rx="70" ry="45" fill="#6E7F55"/><ellipse cx="-35" cy="-70" rx="45" ry="30" fill="#7C8E61"/><ellipse cx="38" cy="-72" rx="42" ry="28" fill="#62734B"/></g>`;
+  const palm = (x, sc) => `<g transform="translate(${x} ${h*.62}) scale(${sc})" stroke="#2F3A2A" stroke-linecap="round"><path d="M0 0 C 8 -80 4 -160 14 -230" stroke-width="10" fill="none"/>${[-70,-35,0,35,70,110].map(a=>`<path d="M14 -230 q ${Math.cos(a*Math.PI/180)*70} ${-30+Math.abs(a)*.6} ${Math.cos(a*Math.PI/180)*130} ${20+Math.abs(a)*.9}" stroke-width="9" fill="none" stroke="#3E5236"/>`).join('')}</g>`;
+  return `
+  <defs>
+    <linearGradient id="sk${id}" x1="0" y1="0" x2="0" y2="1">${s.map((c,i)=>`<stop offset="${i/(s.length-1)}" stop-color="${c}"/>`).join('')}</linearGradient>
+    <linearGradient id="sea${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky==='sunset'?'#C06C5C':sky==='dusk'?'#4B5A7E':'#3F8FB4'}"/><stop offset="1" stop-color="${sky==='sunset'||sky==='dusk'?'#2E2A44':'#1E5F86'}"/></linearGradient>
+    <linearGradient id="gl${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${sky==='sunset'?'#F7C78E':'#9CC6DE'}"/><stop offset="1" stop-color="${sky==='sunset'?'#6E3F45':'#40627A'}"/></linearGradient>
+    <linearGradient id="pl${id}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3FB6C9"/><stop offset=".5" stop-color="#7AD7E0"/><stop offset="1" stop-color="#2A9DB3"/></linearGradient>
+    <radialGradient id="sun${id}"><stop offset="0" stop-color="#FFF4D6"/><stop offset=".4" stop-color="#FFE0A3" stop-opacity=".9"/><stop offset="1" stop-color="#FFE0A3" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="${w}" height="${h}" fill="url(#sk${id})"/>
+  <circle cx="${w*.2}" cy="${sunY}" r="${h*.28}" fill="url(#sun${id})"/>
+  <circle cx="${w*.2}" cy="${sunY}" r="${h*.05}" fill="#FFF6E0"/>
+  <path d="M0 ${h*.5} L${w*.12} ${h*.4} L${w*.25} ${h*.46} L${w*.4} ${h*.33} L${w*.55} ${h*.45} L${w*.7} ${h*.36} L${w*.85} ${h*.44} L${w} ${h*.38} V${h*.56} H0Z" fill="${sky==='day'||sky==='olive'?'#8BA3B3':'#4A3A54'}" opacity=".55"/>
+  <rect y="${h*.53}" width="${w}" height="${h*.2}" fill="url(#sea${id})"/>
+  ${[0,1,2,3,4,5,6].map(i=>`<rect x="${(i*233)%w}" y="${h*(.56+i*.022)}" width="${w*.08}" height="2" fill="#fff" opacity=".25"/>`).join('')}
+  <path d="M0 ${h*.62} C ${w*.3} ${h*.58} ${w*.6} ${h*.6} ${w} ${h*.57} V${h} H0Z" fill="${sky==='day'||sky==='olive'?'#C9B79C':'#5E4A44'}"/>
+  <g transform="translate(${dx} 0)">${villa==='modern'?modern:med}
+  ${pool?`<path d="M${w*.3} ${h*.68} L${w*.86} ${h*.66} L${w*.9} ${h*.76} L${w*.26} ${h*.79} Z" fill="url(#pl${id})"/><path d="M${w*.32} ${h*.705} L${w*.84} ${h*.69}" stroke="#fff" stroke-opacity=".5" stroke-width="3"/>`:''}</g>
+  <rect y="${h*.8}" width="${w}" height="${h*.2}" fill="${sky==='day'||sky==='olive'?'#E8DCC8':'#3A2E2C'}"/>
+  ${villa==='modern'?palm(w*.07,1.4)+palm(w*.93,1.3):olive(w*.18,1.5)+olive(w*.9,1.2)}
+  ${label?`<text x="${w-30}" y="${h-30}" text-anchor="end" font-family="Montserrat" font-size="${h*.035}" fill="#fff" opacity=".8">${label}</text>`:''}`;
+}
+const svg = (opts, aria) => `<svg viewBox="0 0 ${opts.w||1600} ${opts.h||1000}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${aria}">${scene(opts)}</svg>`;
+
+document.querySelector('[data-scene=hero]').innerHTML = scene({ sky: 'sunset', villa: 'modern', dx: 230 });
+const G = {
+  aqua: [['sunset','modern',true,'Фасад і басейн'],['day','modern',true,'Тераса вдень'],['dusk','modern',false,'Вечір']],
+  terra: [['olive','med',true,'Сад і басейн'],['day','med',false,'Фасад'],['dusk','med',true,'Вечір у саду']],
+};
+for (const [k, shots] of Object.entries(G)) {
+  const el = document.querySelector(`[data-villa=${k}]`);
+  el.innerHTML = shots.map(([sky, villa, pool, tag], i) =>
+    `<button class="shot" type="button" data-sky="${sky}" data-v="${villa}" data-p="${pool}" aria-label="Відкрити фото: ${tag}">${svg({ sky, villa, pool, w: i ? 900 : 1200, h: i ? 900 : 1500 }, tag)}<span class="tag">${tag}</span></button>`).join('');
+}
+
+// ---------- лайтбокс ----------
+const lb = document.getElementById('lb');
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('.shot');
+  if (!b) return;
+  document.getElementById('lb-body').innerHTML = svg({ sky: b.dataset.sky, villa: b.dataset.v, pool: b.dataset.p === 'true' }, b.querySelector('.tag').textContent);
+  lb.showModal();
+});
+lb.querySelector('.lb-close').onclick = () => lb.close();
+lb.addEventListener('click', (e) => { if (e.target === lb) lb.close(); });
+
+// ---------- мови ----------
+const T = {
+  en: {
+    'nav.villas':'Villas','nav.location':'Location','nav.contact':'Contact','nav.cta':'Book a viewing',
+    'hero.eyebrow':'Alanya · Turkey','hero.title':'Two villas between the mountains and the sea','hero.text':'Private villas with their own pool, sunset terraces and a beach a few minutes away. Sold directly by the owner.','hero.cta1':'See the villas','hero.cta2':'Message on WhatsApp',
+    'facts.villas':'private villas','facts.sea':'to the sea','facts.pool':'pool in each','facts.year':'year built',
+    'villas.eyebrow':'Collection','villas.title':'Each villa is its own world','villas.text':'Tap a photo to open it full screen.',
+    'aqua.title':'Sea view from every room','aqua.text':'Three levels, south-facing glass walls and a roof terrace overlooking Alanya castle. Heated pool, summer kitchen, garage for two cars.',
+    'terra.title':'A quiet garden with mountains behind','terra.text':'Single-storey villa in a Mediterranean olive garden. Great for families: everything on one level, a large yard and a separate guest house.',
+    'spec.area':'area','spec.beds':'bedrooms','spec.pool':'pool','spec.sea':'to the beach','spec.garden':'garden','price.note':'owner price','villa.cta':'Request a viewing',
+    'loc.eyebrow':'Location','loc.title':'Quiet area, everything close','loc.text':'The villas are in Kargıcak, on a hillside above the sea. Alanya centre is 15 minutes away.',
+    'loc.beach':'Beach','loc.beach.v':'8 min walk','loc.center':'Alanya centre','loc.center.v':'15 min drive','loc.gzp':'Gazipaşa airport','loc.gzp.v':'35 min','loc.ayt':'Antalya airport','loc.ayt.v':'1 h 50 min',
+    'c.eyebrow':'Inquiry','c.title':'Let\'s arrange a viewing','c.text':'We can show the villas in person or on a video call. We reply within a day.',
+    'f.name':'Name','f.phone':'Phone or e-mail','f.villa':'Villa','f.both':'Both','f.msg':'Message','f.msg.ph':'Preferred dates, questions','f.send':'Send inquiry','f.ok':'Thank you! We will get back to you within a day.',
+    'foot':'Demo site: the illustrations will be replaced with the owner\'s photos.',
+    'err.name':'Please enter your name','err.contact':'Enter a phone number or e-mail',
+  },
+  de: {
+    'nav.villas':'Villen','nav.location':'Lage','nav.contact':'Kontakt','nav.cta':'Besichtigung',
+    'hero.eyebrow':'Alanya · Türkei','hero.title':'Zwei Villen zwischen Bergen und Meer','hero.text':'Private Villen mit eigenem Pool, Terrassen zum Sonnenuntergang und Strand in wenigen Minuten. Direkt vom Eigentümer.','hero.cta1':'Villen ansehen','hero.cta2':'WhatsApp schreiben',
+    'facts.villas':'private Villen','facts.sea':'zum Meer','facts.pool':'Pool in jeder','facts.year':'Baujahr',
+    'villas.eyebrow':'Kollektion','villas.title':'Jede Villa ist eine eigene Welt','villas.text':'Tippen Sie auf ein Foto für die Vollbildansicht.',
+    'aqua.title':'Meerblick aus jedem Zimmer','aqua.text':'Drei Ebenen, Glasfronten nach Süden und Dachterrasse mit Blick auf die Burg von Alanya. Beheizter Pool, Sommerküche, Garage für zwei Autos.',
+    'terra.title':'Ruhiger Garten, Berge im Rücken','terra.text':'Ebenerdige Villa in einem mediterranen Olivengarten. Ideal für Familien: alles auf einer Ebene, großer Hof und separates Gästehaus.',
+    'spec.area':'Fläche','spec.beds':'Schlafzimmer','spec.pool':'Pool','spec.sea':'zum Strand','spec.garden':'Garten','price.note':'Preis vom Eigentümer','villa.cta':'Besichtigung anfragen',
+    'loc.eyebrow':'Lage','loc.title':'Ruhige Gegend, alles in der Nähe','loc.text':'Die Villen liegen in Kargıcak am Hang über dem Meer. Das Zentrum von Alanya ist 15 Minuten entfernt.',
+    'loc.beach':'Strand','loc.beach.v':'8 Min. zu Fuß','loc.center':'Zentrum Alanya','loc.center.v':'15 Min. Auto','loc.gzp':'Flughafen Gazipaşa','loc.gzp.v':'35 Min.','loc.ayt':'Flughafen Antalya','loc.ayt.v':'1 Std. 50 Min.',
+    'c.eyebrow':'Anfrage','c.title':'Vereinbaren wir eine Besichtigung','c.text':'Wir zeigen die Villen vor Ort oder per Videoanruf. Antwort innerhalb eines Tages.',
+    'f.name':'Name','f.phone':'Telefon oder E-Mail','f.villa':'Villa','f.both':'Beide','f.msg':'Nachricht','f.msg.ph':'Wunschtermine, Fragen','f.send':'Anfrage senden','f.ok':'Danke! Wir melden uns innerhalb eines Tages.',
+    'foot':'Demo-Seite: Die Illustrationen werden durch Fotos des Eigentümers ersetzt.',
+    'err.name':'Bitte Namen eingeben','err.contact':'Telefon oder E-Mail eingeben',
+  },
+};
+const UK = {}; document.querySelectorAll('[data-i18n]').forEach((el) => (UK[el.dataset.i18n] = el.textContent));
+document.querySelectorAll('[data-i18n-ph]').forEach((el) => (UK[el.dataset.i18nPh] = el.placeholder));
+Object.assign(UK, { 'err.name': 'Вкажіть, будь ласка, ім\'я', 'err.contact': 'Вкажіть телефон або e-mail' });
+let lang = 'uk';
+const t = (k) => (lang === 'uk' ? UK : T[lang])[k] ?? UK[k];
+function setLang(l) {
+  lang = l; document.documentElement.lang = l;
+  document.querySelectorAll('[data-i18n]').forEach((el) => (el.textContent = t(el.dataset.i18n)));
+  document.querySelectorAll('[data-i18n-ph]').forEach((el) => (el.placeholder = t(el.dataset.i18nPh)));
+  document.querySelectorAll('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.lang === l));
+  history.replaceState(null, '', '#lang=' + l);
+}
+document.querySelectorAll('[data-lang]').forEach((b) => (b.onclick = () => setLang(b.dataset.lang)));
+const m = location.hash.match(/lang=(en|de|uk)/); if (m) setLang(m[1]);
+
+// ---------- форма ----------
+document.querySelectorAll('[data-pick]').forEach((a) => a.addEventListener('click', () => (document.querySelector('[name=villa]').value = a.dataset.pick)));
+const form = document.getElementById('form');
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const checks = [['name', (v) => v.trim().length > 1, 'err.name'], ['contact', (v) => /@|\d{7,}/.test(v.replace(/[\s()+-]/g, '')), 'err.contact']];
+  let first = null;
+  for (const [n, ok, msg] of checks) {
+    const el = form.elements[n], bad = !ok(el.value);
+    el.setAttribute('aria-invalid', bad);
+    document.getElementById('e-' + n).textContent = bad ? t(msg) : '';
+    if (bad && !first) first = el;
+  }
+  if (first) return first.focus();
+  form.querySelectorAll('label,button[type=submit]').forEach((x) => (x.style.display = 'none'));
+  document.getElementById('ok').style.display = 'block';
+});
+
+// ---------- поява при скролі ----------
+const io = new IntersectionObserver((es) => es.forEach((x) => x.isIntersecting && (x.target.classList.add('in'), io.unobserve(x.target))), { threshold: .12 });
+document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+</script>
+</body>
+</html>
