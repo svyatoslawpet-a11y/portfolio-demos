@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070815">
+<title>Орбіта — браузерна гра</title>
+<meta name="description" content="Гра в одну кнопку: перемикайся між орбітами, збирай зірки й ухиляйся від астероїдів.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Onest:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#070815;color:#EEF0FF;font-family:'Onest',system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+.hud{position:fixed;top:max(18px,env(safe-area-inset-top));left:0;right:0;display:flex;justify-content:space-between;padding:0 22px;pointer-events:none;font-family:'Russo One',sans-serif}
+.hud .sc{font-size:42px;line-height:1}
+.hud .best{font-size:15px;opacity:.6;text-align:right}
+.hud .best b{display:block;font-size:22px;opacity:1}
+.mult{position:fixed;left:50%;top:calc(max(18px,env(safe-area-inset-top)) + 54px);translate:-50% 0;font-family:'Russo One';font-size:16px;color:#FFD66B;opacity:0;transition:opacity .3s}
+.mult.on{opacity:1}
+.screen{position:fixed;inset:0;display:grid;place-items:center;text-align:center;padding:24px;transition:opacity .4s;background:radial-gradient(circle at 50% 50%,rgba(7,8,21,.2),rgba(7,8,21,.75))}
+.screen.off{opacity:0;pointer-events:none}
+.screen h1{font-family:'Russo One',sans-serif;font-size:clamp(56px,13vw,130px);letter-spacing:.02em;line-height:.95;background:linear-gradient(180deg,#fff,#A9B2FF);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 30px rgba(120,130,255,.45))}
+.screen p{opacity:.75;margin-top:14px;font-size:17px;max-width:380px;margin-inline:auto}
+.big{margin-top:28px;display:inline-flex;align-items:center;gap:10px;padding:16px 30px;border-radius:999px;background:#FFD66B;color:#141428;font-family:'Russo One';font-size:18px;border:0;cursor:pointer;box-shadow:0 0 0 0 rgba(255,214,107,.6);animation:pl 2s infinite;min-height:52px}
+.big:focus-visible{outline:3px solid #fff;outline-offset:4px}
+@keyframes pl{70%{box-shadow:0 0 0 18px rgba(255,214,107,0)}100%{box-shadow:0 0 0 0 rgba(255,214,107,0)}}
+.keys{margin-top:22px;font-size:14px;opacity:.55}
+.keys kbd{font-family:inherit;border:1px solid rgba(255,255,255,.35);border-radius:6px;padding:2px 7px;margin:0 2px}
+.res{font-family:'Russo One';font-size:64px;margin-top:8px}
+.new{color:#FFD66B;font-family:'Russo One';font-size:16px;letter-spacing:.06em;margin-top:6px}
+.mute{position:fixed;right:16px;bottom:max(16px,env(safe-area-inset-bottom));width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;font-size:18px;cursor:pointer}
+.note{position:fixed;left:16px;bottom:max(18px,env(safe-area-inset-bottom));font-size:12.5px;opacity:.4}
+@media (prefers-reduced-motion:reduce){.big{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="Ігрове поле"></canvas>
+<div class="hud"><div class="sc" id="sc" aria-live="polite">0</div><div class="best">Рекорд<b id="best">0</b></div></div>
+<div class="mult" id="mult">×2 комбо</div>
+
+<div class="screen" id="start">
+  <div>
+    <h1>ОРБІТА</h1>
+    <p>Натискай, щоб перестрибувати між орбітами. Збирай зірки, ухиляйся від астероїдів.</p>
+    <button class="big" id="play">Грати ▶</button>
+    <div class="keys"><kbd>Пробіл</kbd> або дотик по екрану</div>
+  </div>
+</div>
+<div class="screen off" id="over">
+  <div>
+    <h1 style="font-size:clamp(40px,9vw,86px)">Збито!</h1>
+    <div class="res" id="res">0</div>
+    <div class="new" id="newb" hidden>НОВИЙ РЕКОРД</div>
+    <button class="big" id="again">Ще раз ↻</button>
+  </div>
+</div>
+<button class="mute" id="mute" aria-label="Звук увімкнено">♪</button>
+<div class="note">Демо-гра для портфоліо</div>
+
+<script>
+const cv=document.getElementById('c'),ctx=cv.getContext('2d');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W,H,DPR,CX,CY,R=[0,0];
+function size(){DPR=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);CX=W/2;CY=H/2+10;const m=Math.min(W,H);R=[m*.2,m*.33]}
+size();addEventListener('resize',size);
+
+// audio
+let AC=null,muted=localStorage.getItem('orbita-mute')==='1';
+const muteBtn=document.getElementById('mute');
+function setMute(v){muted=v;localStorage.setItem('orbita-mute',v?'1':'0');muteBtn.textContent=v?'×':'♪';muteBtn.setAttribute('aria-label',v?'Звук вимкнено':'Звук увімкнено')}
+setMute(muted);
+muteBtn.addEventListener('click',e=>{e.stopPropagation();setMute(!muted)});
+function beep(f,d=.08,type='sine',v=.12,slide=0){
+  if(muted)return;AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+  const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;o.type=type;o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+d);
+  g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d);
+}
+
+// background stars
+const BG=[...Array(160)].map(()=>({x:Math.random(),y:Math.random(),z:Math.random()*.8+.2,p:Math.random()*6}));
+
+// state
+let state='menu',score=0,best=+localStorage.getItem('orbita-best')||0,combo=0;
+document.getElementById('best').textContent=best;
+const P={a:-Math.PI/2,o:1,r:0,trail:[]};
+let objs=[],parts=[],speed=1.4,spawnT=0,shake=0,t0=0,flash=0;
+P.r=R[1];
+
+function reset(){score=0;combo=0;objs=[];parts=[];speed=1.35;spawnT=0;P.a=-Math.PI/2;P.o=1;P.r=R[1];P.trail=[];setScore()}
+function setScore(){document.getElementById('sc').textContent=score;document.getElementById('mult').classList.toggle('on',combo>=5)}
+function start(){reset();state='play';document.getElementById('start').classList.add('off');document.getElementById('over').classList.add('off');beep(520,.12,'triangle',.1,780)}
+function over(){
+  state='over';shake=reduce?0:18;flash=1;beep(180,.5,'sawtooth',.14,60);
+  for(let i=0;i<40;i++)burst(px(),py(),'#FF7A6B');
+  const nb=score>best;if(nb){best=score;localStorage.setItem('orbita-best',best);document.getElementById('best').textContent=best}
+  document.getElementById('res').textContent=score;document.getElementById('newb').hidden=!nb;
+  setTimeout(()=>{document.getElementById('over').classList.remove('off');document.getElementById('again').focus()},700);
+}
+function flip(){if(state!=='play')return;P.o^=1;beep(P.o?440:330,.06,'square',.05)}
+const px=()=>CX+Math.cos(P.a)*P.r,py=()=>CY+Math.sin(P.a)*P.r;
+
+function spawn(){
+  const ahead=P.a+Math.PI*(0.75+Math.random()*.5);
+  const o=Math.random()<.5?0:1;
+  const rock=Math.random()<Math.min(.55,.28+score*.008);
+  // avoid impossible walls: don't put rocks on both orbits at same angle
+  if(rock&&objs.some(b=>b.rock&&Math.abs(norm(b.a-ahead))<.35))return;
+  objs.push({a:ahead,o,rock,spin:Math.random()*6,drift:rock&&score>15&&Math.random()<.35?(Math.random()<.5?-1:1)*.25:0,life:0,born:0});
+}
+const norm=x=>Math.atan2(Math.sin(x),Math.cos(x));
+function burst(x,y,c){parts.push({x,y,vx:(Math.random()-.5)*360,vy:(Math.random()-.5)*360,l:1,c,s:Math.random()*3+1.5})}
+
+function input(e){
+  if(e.target.closest&&e.target.closest('button'))return;
+  if(state==='play'){e.preventDefault();flip()}
+}
+addEventListener('pointerdown',input);
+addEventListener('keydown',e=>{
+  if(e.code==='Space'||e.code==='ArrowUp'||e.code==='ArrowDown'){e.preventDefault();if(state==='play')flip();else if(state==='menu'||document.getElementById('over').classList.contains('off')===false)start()}
+});
+document.getElementById('play').addEventListener('click',start);
+document.getElementById('again').addEventListener('click',start);
+document.addEventListener('visibilitychange',()=>{last=performance.now()});
+
+let last=performance.now();
+function loop(now){
+  let dt=Math.min(.033,(now-last)/1000);last=now;
+  t0+=dt;
+  // update
+  if(state==='play'){
+    speed+=dt*.012;
+    P.a+=speed*dt;
+    spawnT-=dt;if(spawnT<=0){spawn();spawnT=Math.max(.32,.9-score*.012)+Math.random()*.3}
+    objs.forEach(b=>{b.a+=b.drift*dt;b.life+=dt;b.born=Math.min(1,b.born+dt*3)});
+    const pr=P.r;
+    for(let i=objs.length-1;i>=0;i--){
+      const b=objs[i],br=R[b.o];
+      const d=Math.abs(norm(b.a-P.a))*br;
+      if(Math.abs(pr-br)<14&&d<(b.rock?17:22)){
+        if(b.rock){over();break}
+        score+=combo>=5?2:1;combo++;setScore();beep(880+Math.min(combo,12)*40,.09,'sine',.1);
+        const x=CX+Math.cos(b.a)*br,y=CY+Math.sin(b.a)*br;for(let k=0;k<14;k++)burst(x,y,'#FFD66B');
+        objs.splice(i,1);continue;
+      }
+      if(norm(P.a-b.a)>.6&&b.life>1){if(!b.rock)combo=0,setScore();objs.splice(i,1)}
+    }
+  }else if(state==='menu'){P.a+=.6*dt}
+  P.r+=(R[P.o]-P.r)*Math.min(1,dt*14);
+  if(state!=='over'){P.trail.push({x:px(),y:py()});if(P.trail.length>26)P.trail.shift()}
+  parts.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=.96;p.vy*=.96;p.l-=dt*1.4});parts=parts.filter(p=>p.l>0);
+  shake*=.88;flash*=.9;
+
+  // draw
+  ctx.save();
+  ctx.fillStyle='#070815';ctx.fillRect(0,0,W,H);
+  if(shake>.5)ctx.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);
+  // nebula
+  const g=ctx.createRadialGradient(CX,CY,10,CX,CY,Math.max(W,H)*.7);g.addColorStop(0,'rgba(70,60,170,.35)');g.addColorStop(.5,'rgba(30,20,80,.15)');g.addColorStop(1,'rgba(7,8,21,0)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  BG.forEach(s=>{const x=(s.x*W+t0*6*s.z)%W,y=s.y*H;ctx.globalAlpha=.3+.7*Math.abs(Math.sin(t0*1.2+s.p))*s.z;ctx.fillStyle='#fff';ctx.fillRect(x,y,s.z*1.6,s.z*1.6)});
+  ctx.globalAlpha=1;
+  // orbits
+  R.forEach((r,i)=>{ctx.beginPath();ctx.arc(CX,CY,r,0,Math.PI*2);ctx.strokeStyle=P.o===i?'rgba(169,178,255,.38)':'rgba(169,178,255,.26)';ctx.lineWidth=P.o===i?2:1.4;ctx.setLineDash([4,10]);ctx.lineDashOffset=-t0*20*(i?1:-1);ctx.stroke()});
+  ctx.setLineDash([]);
+  // planet
+  const pr=R[0]*.55;
+  const pg=ctx.createRadialGradient(CX-pr*.35,CY-pr*.35,pr*.1,CX,CY,pr);pg.addColorStop(0,'#9AA6FF');pg.addColorStop(.6,'#4B47C9');pg.addColorStop(1,'#231E6B');
+  ctx.shadowColor='rgba(110,110,255,.6)';ctx.shadowBlur=40;ctx.beginPath();ctx.arc(CX,CY,pr,0,Math.PI*2);ctx.fillStyle=pg;ctx.fill();ctx.shadowBlur=0;
+  ctx.save();ctx.translate(CX,CY);ctx.rotate(-.35);ctx.scale(1,.28);ctx.beginPath();ctx.arc(0,0,pr*1.55,0,Math.PI*2);ctx.strokeStyle='rgba(255,214,107,.55)';ctx.lineWidth=5;ctx.stroke();ctx.restore();
+  // objects
+  objs.forEach(b=>{
+    const r=R[b.o],x=CX+Math.cos(b.a)*r,y=CY+Math.sin(b.a)*r,s=b.born;
+    ctx.save();ctx.translate(x,y);ctx.scale(s,s);
+    if(b.rock){
+      ctx.rotate(b.spin+t0*(b.drift?2:1));ctx.beginPath();
+      for(let k=0;k<8;k++){const ang=k/8*Math.PI*2,rr=13+((k*37)%7);ctx.lineTo(Math.cos(ang)*rr,Math.sin(ang)*rr)}
+      ctx.closePath();ctx.fillStyle=b.drift?'#C2574B':'#8B7A8E';ctx.fill();ctx.strokeStyle='rgba(0,0,0,.35)';ctx.lineWidth=2;ctx.stroke();
+      ctx.fillStyle='rgba(0,0,0,.25)';ctx.beginPath();ctx.arc(-4,-3,3.5,0,7);ctx.arc(5,4,2.5,0,7);ctx.fill();
+    }else{
+      ctx.rotate(t0*2);ctx.shadowColor='#FFD66B';ctx.shadowBlur=18;ctx.fillStyle='#FFD66B';ctx.beginPath();
+      for(let k=0;k<10;k++){const ang=k/10*Math.PI*2-Math.PI/2,rr=k%2?5:11;ctx.lineTo(Math.cos(ang)*rr,Math.sin(ang)*rr)}
+      ctx.closePath();ctx.fill();
+    }
+    ctx.restore();
+  });
+  // trail + player
+  if(state!=='over'){
+    P.trail.forEach((p,i)=>{const k=i/P.trail.length;ctx.globalAlpha=k*.6;ctx.fillStyle='#7FE7FF';ctx.beginPath();ctx.arc(p.x,p.y,7*k,0,7);ctx.fill()});
+    ctx.globalAlpha=1;ctx.shadowColor='#7FE7FF';ctx.shadowBlur=24;ctx.fillStyle='#E9FCFF';ctx.beginPath();ctx.arc(px(),py(),9,0,7);ctx.fill();ctx.shadowBlur=0;
+  }
+  parts.forEach(p=>{ctx.globalAlpha=Math.max(0,p.l);ctx.fillStyle=p.c;ctx.fillRect(p.x,p.y,p.s,p.s)});ctx.globalAlpha=1;
+  ctx.restore();
+  if(flash>.02){ctx.fillStyle=`rgba(255,90,80,${flash*.35})`;ctx.fillRect(0,0,W,H)}
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

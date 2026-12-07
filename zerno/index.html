@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Зерно — кава свіжого обсмаження</title>
+<meta name="description" content="Інтернет-магазин кави свіжого обсмаження. Демо-проєкт.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5EFE6;--paper:#FBF8F3;--ink:#231A14;--ink2:#6B5D52;--line:#E4D9CB;--acc:#B5532A;--acc2:#2F4A3A;--r:18px;--ease:cubic-bezier(.2,.8,.2,1);--fh:'Playfair Display',Georgia,serif;--fb:'Golos Text',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--fb);background:var(--bg);color:var(--ink);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+body.lock{overflow:hidden}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1240px,100% - 40px);margin-inline:auto}
+h1,h2,h3{font-family:var(--fh);font-weight:700;letter-spacing:-.01em;line-height:1.08}
+
+.bar{background:var(--acc2);color:#E9F0EA;font-size:13.5px;text-align:center;padding:8px 12px}
+header{position:sticky;top:0;z-index:40;background:rgba(245,239,230,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:20px}
+.logo{font-family:var(--fh);font-size:26px;font-weight:700;display:flex;align-items:center;gap:10px}
+.logo svg{width:28px;height:28px}
+nav.main{display:flex;gap:26px;font-size:15px;color:var(--ink2)}
+nav.main a:hover{color:var(--ink)}
+.cart-btn{position:relative;display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:var(--ink);color:var(--paper);font-weight:600;font-size:15px;min-height:44px}
+.cart-btn svg{width:18px;height:18px}
+.cart-btn b{min-width:22px;height:22px;border-radius:999px;background:var(--acc);display:grid;place-items:center;font-size:12px;padding:0 6px}
+.cart-btn.bump{animation:bump .5s var(--ease)}
+@keyframes bump{30%{transform:scale(1.12)}}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:56px 0 70px}
+.hero .eyebrow{display:inline-flex;gap:8px;align-items:center;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+.hero h1{font-size:clamp(44px,6.4vw,86px);margin:18px 0 22px}
+.hero h1 em{font-style:italic;color:var(--acc)}
+.hero p{color:var(--ink2);font-size:18px;max-width:480px}
+.hero .cta{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:15px 24px;border-radius:999px;font-weight:600;min-height:48px;transition:transform .3s var(--ease),background .3s,box-shadow .3s}
+.btn-acc{background:var(--acc);color:#fff}
+.btn-acc:hover{background:#9C4522;box-shadow:0 12px 24px -12px rgba(181,83,42,.8)}
+.btn-line{border:1.5px solid var(--ink)}
+.btn-line:hover{background:var(--ink);color:var(--paper)}
+.perks{display:flex;gap:26px;margin-top:40px;flex-wrap:wrap;font-size:14px;color:var(--ink2)}
+.perks div{display:flex;gap:8px;align-items:center}
+.perks svg{width:20px;height:20px;color:var(--acc2)}
+.hero-art{position:relative;aspect-ratio:1;max-width:520px;justify-self:center;width:100%}
+.hero-art .disc{position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle at 30% 30%,#D98A5F,var(--acc) 55%,#7E3418);animation:spin 40s linear infinite}
+.hero-art .disc::after{content:"";position:absolute;inset:18%;border-radius:50%;border:1.5px dashed rgba(255,255,255,.35)}
+.hero-art .bag{position:absolute;left:50%;top:50%;width:52%;translate:-50% -46%;filter:drop-shadow(0 30px 30px rgba(35,26,20,.35));animation:float 6s ease-in-out infinite}
+.hero-art .badge{position:absolute;right:2%;top:8%;background:var(--paper);border-radius:999px;padding:10px 16px;font-weight:600;font-size:14px;box-shadow:0 12px 30px -14px rgba(0,0,0,.35);animation:float 6s ease-in-out -3s infinite}
+.bean{position:absolute;width:34px;animation:float 7s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+@keyframes float{50%{transform:translateY(-14px)}}
+
+/* shop */
+.shop{padding:40px 0 90px}
+.shop-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:26px}
+.shop-head h2{font-size:clamp(34px,4vw,52px)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.search{display:flex;align-items:center;gap:8px;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:0 16px;min-height:44px}
+.search input{border:0;background:none;outline:none;width:180px}
+.search svg{width:16px;height:16px;color:var(--ink2)}
+select{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:0 16px;min-height:44px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.chip{padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:var(--paper);font-size:14.5px;font-weight:500;transition:all .25s;min-height:40px}
+.chip:hover{border-color:var(--ink2)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.prod{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .4s var(--ease),box-shadow .4s;animation:in .5s var(--ease) both}
+@keyframes in{from{opacity:0;transform:translateY(16px)}}
+.prod:hover{transform:translateY(-4px);box-shadow:0 24px 40px -28px rgba(35,26,20,.45)}
+.prod .img{aspect-ratio:1/1;display:grid;place-items:center;position:relative;background:var(--c)}
+.prod .img svg{width:58%;transition:transform .6s var(--ease)}
+.prod:hover .img svg{transform:rotate(-6deg) scale(1.05)}
+.prod .tag{position:absolute;left:12px;top:12px;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--paper)}
+.prod .body{padding:16px 16px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.prod .origin{font-size:12.5px;color:var(--ink2);text-transform:uppercase;letter-spacing:.06em}
+.prod h3{font-family:var(--fb);font-size:18px;font-weight:600;letter-spacing:0}
+.notes{font-size:14px;color:var(--ink2)}
+.meter{display:flex;gap:3px;margin-top:4px}
+.meter i{width:16px;height:5px;border-radius:3px;background:var(--line)}
+.meter i.on{background:var(--acc)}
+.prod .row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:12px;gap:8px}
+.weights{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px}
+.weights button{padding:4px 10px;border-radius:999px;font-size:13px;font-weight:600;color:var(--ink2);min-height:30px}
+.weights button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.price{font-weight:700;font-size:18px}
+.add{width:100%;margin-top:12px;padding:12px;border-radius:12px;background:var(--bg);font-weight:600;transition:background .25s,color .25s;min-height:44px}
+.add:hover{background:var(--ink);color:var(--paper)}
+.add.ok{background:var(--acc2);color:#fff}
+.empty{grid-column:1/-1;text-align:center;padding:60px 0;color:var(--ink2)}
+
+/* about strip */
+.steps{background:var(--ink);color:var(--paper);padding:90px 0}
+.steps h2{font-size:clamp(32px,4vw,50px);max-width:16ch}
+.steps .g{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:46px}
+.steps .n{font-family:var(--fh);font-size:56px;color:var(--acc);line-height:1}
+.steps h3{font-family:var(--fb);font-size:20px;font-weight:600;margin:12px 0 8px}
+.steps p{color:#BBAEA2}
+
+footer{padding:40px 0;color:var(--ink2);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(35,26,20,.45);opacity:0;pointer-events:none;transition:opacity .35s;z-index:60}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--paper);z-index:70;transform:translateX(100%);transition:transform .45s var(--ease);display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:20px 22px;border-bottom:1px solid var(--line)}
+.dh h2{font-size:26px}
+.x{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:22px}
+.x:hover{background:var(--bg)}
+.items{flex:1;overflow:auto;padding:10px 22px}
+.it{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.it .th{width:64px;height:64px;border-radius:12px;display:grid;place-items:center;background:var(--c)}
+.it .th svg{width:60%}
+.it h4{font-size:15px;font-weight:600}
+.it small{color:var(--ink2);font-size:13px}
+.qty{display:flex;align-items:center;gap:6px;margin-top:6px}
+.qty button{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);font-weight:700}
+.qty button:hover{background:var(--bg)}
+.it .p{font-weight:700;text-align:right}
+.it .rm{font-size:12.5px;color:var(--ink2);text-decoration:underline;margin-top:6px;display:block}
+.df{padding:18px 22px 22px;border-top:1px solid var(--line)}
+.ship{font-size:13.5px;color:var(--ink2);margin-bottom:12px}
+.ship .track{height:6px;border-radius:6px;background:var(--line);margin-top:8px;overflow:hidden}
+.ship .track i{display:block;height:100%;background:var(--acc2);transition:width .5s var(--ease)}
+.sum{display:flex;justify-content:space-between;font-size:18px;font-weight:700;margin-bottom:14px}
+.df .btn{width:100%}
+.nothing{text-align:center;padding:60px 10px;color:var(--ink2)}
+
+/* checkout */
+.modal{position:fixed;inset:0;display:grid;place-items:center;z-index:80;padding:16px;pointer-events:none}
+.sheet{background:var(--paper);border-radius:22px;width:min(560px,100%);max-height:calc(100vh - 32px);overflow:auto;padding:26px;transform:translateY(30px) scale(.97);opacity:0;transition:all .4s var(--ease)}
+.modal.on{pointer-events:auto}
+.modal.on .sheet{transform:none;opacity:1}
+.sheet h2{font-size:28px;margin-bottom:4px}
+.sheet .sub{color:var(--ink2);margin-bottom:18px;font-size:14.5px}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.f{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.f.full{grid-column:1/-1}
+.f label{font-size:13.5px;font-weight:600}
+.f input,.f select{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff;min-height:46px;border-radius:12px}
+.f input[aria-invalid=true]{border-color:#C0392B}
+.f .err{font-size:12.5px;color:#C0392B;min-height:0}
+.pay{display:flex;gap:10px}
+.pay label{flex:1;border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;gap:8px;align-items:center;cursor:pointer;font-weight:500;font-size:14.5px}
+.pay label:has(input:checked){border-color:var(--ink);background:var(--bg)}
+.done{text-align:center;padding:20px 0}
+.done svg{width:76px;height:76px;margin:0 auto 14px;display:block}
+.done .ck{stroke-dasharray:60;stroke-dashoffset:60;animation:draw .7s .2s var(--ease) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.toast{position:fixed;left:50%;bottom:24px;translate:-50% 0;background:var(--ink);color:var(--paper);padding:12px 18px;border-radius:999px;font-size:14.5px;z-index:90;opacity:0;transform:translateY(20px);transition:all .35s var(--ease);pointer-events:none}
+.toast.on{opacity:1;transform:none}
+
+@media (max-width:1020px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:820px){
+  nav.main{display:none}
+  .hero{grid-template-columns:1fr;padding-top:30px}
+  .hero-art{max-width:360px}
+  .grid{grid-template-columns:repeat(2,1fr);gap:12px}
+  .steps .g{grid-template-columns:1fr}
+}
+@media (max-width:520px){
+  .search input{width:120px}
+  .prod .row{flex-direction:column;align-items:flex-start}
+  .fg{grid-template-columns:1fr}
+  .cart-btn span{display:none}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bar">Безкоштовна доставка Новою поштою від 800 ₴ · обсмажуємо щовівторка й щоп'ятниці</div>
+<header>
+  <div class="wrap">
+    <a href="#" class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="16" rx="10" ry="14" fill="#B5532A" transform="rotate(30 16 16)"/><path d="M10 6c6 6 6 14 12 20" stroke="#F5EFE6" stroke-width="2" fill="none" stroke-linecap="round"/></svg>Зерно</a>
+    <nav class="main" aria-label="Розділи"><a href="#shop">Каталог</a><a href="#how">Як ми працюємо</a><a href="#shop" data-cat="Набори">Набори</a></nav>
+    <button class="cart-btn" id="openCart" aria-label="Кошик"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 016 0"/></svg><span>Кошик</span><b id="count">0</b></button>
+  </div>
+</header>
+
+<main>
+<section class="wrap hero">
+  <div>
+    <span class="eyebrow">● Свіже обсмаження щотижня</span>
+    <h1>Кава, яку <em>обсмажили</em> цього тижня</h1>
+    <p>Спешелті зерно з Ефіопії, Колумбії та Бразилії. Обсмажуємо невеликими партіями й відправляємо в день обсмаження.</p>
+    <div class="cta"><a href="#shop" class="btn btn-acc">Обрати каву</a><a href="#how" class="btn btn-line">Як ми працюємо</a></div>
+    <div class="perks">
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h11v10H3zM14 10h4l3 3v4h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>Доставка 1–2 дні</div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2s6 6 6 11a6 6 0 01-12 0c0-5 6-11 6-11z"/></svg>Обсмаження під замовлення</div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Помел під ваш спосіб</div>
+    </div>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <div class="disc"></div>
+    <svg class="bag" viewBox="0 0 200 260"><path d="M30 40h140l10 210H20z" fill="#2F4A3A"/><path d="M30 40l10-30h120l10 30z" fill="#24392D"/><rect x="50" y="95" width="100" height="90" rx="6" fill="#F5EFE6"/><text x="100" y="135" text-anchor="middle" font-family="Playfair Display,serif" font-size="22" font-weight="700" fill="#231A14">Зерно</text><text x="100" y="158" text-anchor="middle" font-family="Golos Text,sans-serif" font-size="11" fill="#6B5D52">ЕФІОПІЯ · 250 г</text><path d="M60 170h80" stroke="#B5532A" stroke-width="3"/></svg>
+    <div class="badge">Обсмажено 12.05</div>
+    <svg class="bean" style="left:6%;bottom:14%" viewBox="0 0 40 56"><ellipse cx="20" cy="28" rx="16" ry="25" fill="#5A3220"/><path d="M14 6c10 14 2 30 12 44" stroke="#2B160D" stroke-width="3" fill="none"/></svg>
+    <svg class="bean" style="right:10%;bottom:6%;animation-delay:-2s;width:26px" viewBox="0 0 40 56"><ellipse cx="20" cy="28" rx="16" ry="25" fill="#6E3D26"/><path d="M14 6c10 14 2 30 12 44" stroke="#2B160D" stroke-width="3" fill="none"/></svg>
+  </div>
+</section>
+
+<section class="shop" id="shop">
+  <div class="wrap">
+    <div class="shop-head">
+      <h2>Каталог</h2>
+      <div class="tools">
+        <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Пошук кави" aria-label="Пошук кави"></label>
+        <select id="sort" aria-label="Сортування"><option value="pop">Спочатку популярні</option><option value="asc">Дешевші</option><option value="desc">Дорожчі</option></select>
+      </div>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Категорії"></div>
+    <div class="grid" id="grid" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="steps" id="how">
+  <div class="wrap">
+    <h2>Від зерна до вашої чашки за три дні</h2>
+    <div class="g">
+      <div><div class="n">01</div><h3>Ви замовляєте</h3><p>Обираєте каву і помел під турку, еспресо, фільтр чи у зернах.</p></div>
+      <div><div class="n">02</div><h3>Ми обсмажуємо</h3><p>У найближчий день обсмаження, невеликими партіями по 5 кг.</p></div>
+      <div><div class="n">03</div><h3>Нова пошта везе</h3><p>Відправляємо того ж дня. Номер ТТН приходить у Viber.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><span>© 2027 Зерно</span><span>Демо-магазин для портфоліо. Товари, ціни й оплата не справжні.</span></div></footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Кошик" aria-hidden="true">
+  <div class="dh"><h2>Кошик</h2><button class="x" data-close aria-label="Закрити кошик">×</button></div>
+  <div class="items" id="items"></div>
+  <div class="df" id="df"></div>
+</aside>
+<div class="modal" id="modal" aria-hidden="true"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="ckTitle" id="sheet"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const BAG=(c1,c2)=>`<svg viewBox="0 0 200 260" aria-hidden="true"><path d="M30 40h140l10 210H20z" fill="${c1}"/><path d="M30 40l10-30h120l10 30z" fill="${c2}"/><rect x="50" y="95" width="100" height="90" rx="6" fill="#FBF8F3"/><path d="M65 130h70M65 150h50" stroke="#231A14" stroke-width="6" stroke-linecap="round"/><path d="M65 168h30" stroke="#B5532A" stroke-width="6" stroke-linecap="round"/></svg>`;
+const P=[
+ {id:1,name:'Ефіопія Іргачеффе',origin:'Ефіопія',cat:'Фільтр',notes:'жасмин, бергамот, лимон',roast:1,price:420,bg:'#EADFD0',c:['#C8A13A','#A9862C'],tag:'Хіт',pop:9},
+ {id:2,name:'Колумбія Уїла',origin:'Колумбія',cat:'Еспресо',notes:'карамель, вишня, какао',roast:2,price:380,bg:'#E5D6CB',c:['#8C3B2A','#6E2E21'],pop:8},
+ {id:3,name:'Бразилія Серрадо',origin:'Бразилія',cat:'Еспресо',notes:'горіх, шоколад, ірис',roast:3,price:320,bg:'#E2D2C2',c:['#3B2A20','#2A1E17'],pop:10},
+ {id:4,name:'Кенія Ньєрі',origin:'Кенія',cat:'Фільтр',notes:'смородина, грейпфрут',roast:1,price:480,bg:'#E9DDD4',c:['#7B2E4A','#5E2238'],tag:'Новинка',pop:6},
+ {id:5,name:'Гватемала Антигуа',origin:'Гватемала',cat:'Еспресо',notes:'шоколад, спеції, слива',roast:2,price:360,bg:'#E6DACB',c:['#2F4A3A','#24392D'],pop:7},
+ {id:6,name:'Руанда Гітесі',origin:'Руанда',cat:'Фільтр',notes:'червоне яблуко, чай',roast:1,price:450,bg:'#EDE2D6',c:['#B5532A','#8F4020'],pop:5},
+ {id:7,name:'Без кофеїну Колумбія',origin:'Колумбія',cat:'Без кофеїну',notes:'молочний шоколад, мед',roast:2,price:400,bg:'#E3DCD2',c:['#5D6B73','#46525A'],pop:4},
+ {id:8,name:'Набір «Знайомство»',origin:'3 × 100 г',cat:'Набори',notes:'Ефіопія, Колумбія, Бразилія',roast:2,price:390,bg:'#EFE4D3',c:['#231A14','#120D0A'],tag:'Подарунок',pop:9,fixed:true},
+];
+const W={250:1,500:1.9,1000:3.6};
+const cats=['Усі',...new Set(P.map(p=>p.cat))];
+let cat='Усі',q='',sort='pop';
+const sel={};P.forEach(p=>sel[p.id]=250);
+let cart=JSON.parse(localStorage.getItem('zerno-cart')||'[]');
+const $=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString('uk-UA')+' ₴';
+const priceOf=(p,w)=>p.fixed?p.price:Math.round(p.price*W[w]/10)*10;
+
+$('chips').innerHTML=cats.map(c=>`<button class="chip" aria-pressed="${c===cat}" data-c="${c}">${c}</button>`).join('');
+$('chips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;[...$('chips').children].forEach(x=>x.setAttribute('aria-pressed',x===b));render()};
+document.querySelectorAll('[data-cat]').forEach(a=>a.addEventListener('click',()=>{cat=a.dataset.cat;[...$('chips').children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.c===cat));render()}));
+$('q').oninput=e=>{q=e.target.value.trim().toLowerCase();render()};
+$('sort').onchange=e=>{sort=e.target.value;render()};
+
+function render(){
+  let list=P.filter(p=>(cat==='Усі'||p.cat===cat)&&(!q||(p.name+p.notes+p.origin).toLowerCase().includes(q)));
+  list.sort((a,b)=>sort==='asc'?a.price-b.price:sort==='desc'?b.price-a.price:b.pop-a.pop);
+  $('grid').innerHTML=list.length?list.map((p,i)=>`
+   <article class="prod" style="animation-delay:${i*50}ms">
+     <div class="img" style="--c:${p.bg}">${p.tag?`<span class="tag">${p.tag}</span>`:''}${BAG(...p.c)}</div>
+     <div class="body">
+       <span class="origin">${p.origin} · ${p.cat}</span>
+       <h3>${p.name}</h3>
+       <span class="notes">${p.notes}</span>
+       <div class="meter" title="Ступінь обсмаження" aria-label="Обсмаження ${p.roast} з 3">${[1,2,3].map(n=>`<i class="${n<=p.roast?'on':''}"></i>`).join('')}</div>
+       <div class="row">
+         ${p.fixed?'<span class="notes">3 × 100 г</span>':`<div class="weights" role="group" aria-label="Вага">${[250,500,1000].map(w=>`<button data-w="${w}" data-id="${p.id}" aria-pressed="${sel[p.id]==w}">${w<1000?w+' г':'1 кг'}</button>`).join('')}</div>`}
+         <span class="price" id="pr${p.id}">${fmt(priceOf(p,sel[p.id]))}</span>
+       </div>
+       <button class="add" data-add="${p.id}">У кошик</button>
+     </div>
+   </article>`).join(''):`<div class="empty">Нічого не знайшли. Спробуйте інший запит.</div>`;
+}
+$('grid').onclick=e=>{
+  const w=e.target.closest('[data-w]');
+  if(w){const id=+w.dataset.id;sel[id]=+w.dataset.w;w.parentElement.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===w));$('pr'+id).textContent=fmt(priceOf(P.find(p=>p.id===id),sel[id]));return}
+  const a=e.target.closest('[data-add]');
+  if(a){const id=+a.dataset.add,p=P.find(x=>x.id===id),wt=p.fixed?0:sel[id];
+    const ex=cart.find(c=>c.id===id&&c.w===wt);ex?ex.n++:cart.push({id,w:wt,n:1});save();
+    a.textContent='Додано ✓';a.classList.add('ok');setTimeout(()=>{a.textContent='У кошик';a.classList.remove('ok')},1200);
+    flyTo(a.closest('.prod').querySelector('.img svg'));
+  }
+};
+function flyTo(el){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return bump();
+  const a=el.getBoundingClientRect(),b=$('openCart').getBoundingClientRect();
+  const c=el.cloneNode(true);c.style.cssText=`position:fixed;left:${a.left}px;top:${a.top}px;width:${a.width}px;z-index:100;pointer-events:none`;document.body.append(c);
+  c.animate([{transform:'none',opacity:1},{transform:`translate(${b.left+b.width/2-a.left-a.width/2}px,${b.top+b.height/2-a.top-a.height/2}px) scale(.12) rotate(20deg)`,opacity:.6}],{duration:700,easing:'cubic-bezier(.5,0,.4,1)'}).onfinish=()=>{c.remove();bump()};
+}
+function bump(){const b=$('openCart');b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump')}
+function save(){localStorage.setItem('zerno-cart',JSON.stringify(cart));drawCart()}
+const total=()=>cart.reduce((s,c)=>{const p=P.find(x=>x.id===c.id);return s+priceOf(p,c.w||250)*c.n},0);
+function drawCart(){
+  $('count').textContent=cart.reduce((s,c)=>s+c.n,0);
+  if(!cart.length){$('items').innerHTML='<div class="nothing">У кошику поки порожньо.<br>Додайте каву з каталогу.</div>';$('df').innerHTML='';return}
+  $('items').innerHTML=cart.map((c,i)=>{const p=P.find(x=>x.id===c.id);return`
+    <div class="it"><div class="th" style="--c:${p.bg}">${BAG(...p.c)}</div>
+    <div><h4>${p.name}</h4><small>${p.fixed?'3 × 100 г':(c.w<1000?c.w+' г':'1 кг')}</small>
+      <div class="qty"><button data-q="-1" data-i="${i}" aria-label="Менше">−</button><span>${c.n}</span><button data-q="1" data-i="${i}" aria-label="Більше">+</button></div></div>
+    <div><div class="p">${fmt(priceOf(p,c.w||250)*c.n)}</div><button class="rm" data-rm="${i}">Видалити</button></div></div>`}).join('');
+  const t=total(),left=Math.max(0,800-t);
+  $('df').innerHTML=`<div class="ship">${left?`До безкоштовної доставки ще ${fmt(left)}`:'Доставка безкоштовна'}<div class="track"><i style="width:${Math.min(100,t/8)}%"></i></div></div>
+    <div class="sum"><span>Разом</span><span>${fmt(t)}</span></div><button class="btn btn-acc" id="checkout">Оформити замовлення</button>`;
+}
+$('items').onclick=e=>{
+  const qb=e.target.closest('[data-q]');if(qb){const c=cart[+qb.dataset.i];c.n+=+qb.dataset.q;if(c.n<1)cart.splice(+qb.dataset.i,1);save();return}
+  const r=e.target.closest('[data-rm]');if(r){cart.splice(+r.dataset.rm,1);save()}
+};
+let lastFocus=null;
+function openCart(){lastFocus=document.activeElement;$('drawer').classList.add('on');$('scrim').classList.add('on');$('drawer').setAttribute('aria-hidden','false');document.body.classList.add('lock');$('drawer').querySelector('.x').focus()}
+function closeAll(){$('drawer').classList.remove('on');$('scrim').classList.remove('on');$('drawer').setAttribute('aria-hidden','true');$('modal').classList.remove('on');$('modal').setAttribute('aria-hidden','true');document.body.classList.remove('lock');lastFocus&&lastFocus.focus()}
+$('openCart').onclick=openCart;$('scrim').onclick=closeAll;
+document.addEventListener('click',e=>{if(e.target.closest('[data-close]'))closeAll();if(e.target.id==='checkout')checkout()});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
+
+const CITIES=['Київ','Львів','Одеса','Харків','Дніпро','Івано-Франківськ','Вінниця','Тернопіль','Ужгород','Чернівці'];
+function checkout(){
+  $('drawer').classList.remove('on');
+  $('sheet').innerHTML=`<h2 id="ckTitle">Оформлення</h2><p class="sub">Разом до сплати: <b>${fmt(total())}</b></p>
+  <form id="form" novalidate>
+   <div class="fg">
+    <div class="f"><label for="fn">Ім'я та прізвище</label><input id="fn" autocomplete="name" required><span class="err"></span></div>
+    <div class="f"><label for="ph">Телефон</label><input id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="+380" required><span class="err"></span></div>
+    <div class="f"><label for="city">Місто</label><input id="city" list="cities" required><datalist id="cities">${CITIES.map(c=>`<option value="${c}">`).join('')}</datalist><span class="err"></span></div>
+    <div class="f"><label for="np">Відділення Нової пошти</label><input id="np" inputmode="numeric" placeholder="№ відділення" required><span class="err"></span></div>
+    <div class="f full"><label for="grind">Помел</label><select id="grind"><option>У зернах</option><option>Під еспресо</option><option>Під фільтр / пуровер</option><option>Під турку</option><option>Під френч-прес</option></select></div>
+   </div>
+   <div class="f"><label>Оплата</label><div class="pay"><label><input type="radio" name="pay" checked> Карткою онлайн</label><label><input type="radio" name="pay"> Накладений платіж</label></div></div>
+   <button class="btn btn-acc" style="width:100%;margin-top:6px">Підтвердити замовлення</button>
+   <p class="sub" style="margin:10px 0 0;text-align:center;font-size:13px">Це демо: замовлення ніде не зберігається і гроші не списуються.</p>
+  </form>`;
+  $('modal').classList.add('on');$('modal').setAttribute('aria-hidden','false');setTimeout(()=>$('fn').focus(),300);
+  $('form').onsubmit=e=>{
+    e.preventDefault();let ok=true;
+    const rules={fn:v=>v.trim().split(/\s+/).length>=2||'Вкажіть ім\'я та прізвище',ph:v=>/^\+?3?8?0\d{9}$/.test(v.replace(/[\s()-]/g,''))||'Формат: +380 XX XXX XX XX',city:v=>v.trim().length>1||'Вкажіть місто',np:v=>/^\d{1,5}$/.test(v.trim())||'Лише номер відділення'};
+    for(const id in rules){const el=$(id),r=rules[id](el.value);const bad=r!==true;el.setAttribute('aria-invalid',bad);el.parentElement.querySelector('.err').textContent=bad?r:'';if(bad&&ok){el.focus();ok=false}}
+    if(!ok)return;
+    const n=Math.floor(100000+Math.random()*899999);
+    $('sheet').innerHTML=`<div class="done"><svg viewBox="0 0 76 76"><circle cx="38" cy="38" r="36" fill="#2F4A3A"/><path class="ck" d="M22 39l11 11 21-23" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><h2>Дякуємо!</h2><p class="sub">Замовлення №${n} прийнято. Обсмажимо в найближчий день і надішлемо ТТН.</p><button class="btn btn-line" data-close>Повернутися до магазину</button></div>`;
+    cart=[];save();
+  };
+}
+render();drawCart();
+</script>
+</body>
+</html>
