@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Говори — онлайн-школа англійської для підлітків</title>
+<meta name="description" content="Онлайн-школа англійської: тест рівня, курси, викладачі, ціни, пробний урок. Демо-сайт для портфоліо.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBF8F3;--ink:#17171C;--ink2:#5E5E6B;--line:#E9E4DA;--blue:#3D5AFE;--lime:#C6F432;--pink:#FF7AB6;--sun:#FFC83D;--mint:#5FE0B7;--card:#fff;--r:28px;--ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.34,1.56,.64,1);--h:'Rubik',system-ui,sans-serif;--b:'Inter',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--b);background:var(--bg);color:var(--ink);font-size:16.5px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}html{overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:10px}
+.wrap{width:min(1220px,100% - 36px);margin:0 auto}
+h1,h2,h3{font-family:var(--h);letter-spacing:-.025em;line-height:1.02}
+h2{font-size:clamp(38px,5.4vw,72px);font-weight:800}
+.mark{position:relative;white-space:nowrap;z-index:0}
+.mark::before{content:"";position:absolute;left:-.08em;right:-.08em;bottom:.06em;height:.42em;background:var(--lime);z-index:-1;border-radius:.1em;transform:scaleX(0);transform-origin:left;transition:transform .9s .2s var(--ease)}
+.in .mark::before,.hero .mark::before{transform:scaleX(1)}
+.tag{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:#fff;border:1.5px solid var(--ink);font-weight:600;font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:17px 28px;border-radius:18px;font-weight:700;font-size:16px;min-height:56px;border:2px solid var(--ink);transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+.btn-p{background:var(--blue);color:#fff;box-shadow:4px 4px 0 var(--ink)}
+.btn-p:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.btn-p:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--ink)}
+.btn-w{background:#fff}
+.btn-w:hover{background:var(--lime)}
+/* nav */
+nav{position:sticky;top:0;z-index:40;background:rgba(251,248,243,.85);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
+nav.s{border-color:var(--line)}
+nav .in{display:flex;align-items:center;justify-content:space-between;height:76px;gap:16px}
+.logo{font-family:var(--h);font-weight:900;font-size:26px;display:flex;align-items:center;gap:8px}
+.logo i{width:36px;height:36px;border-radius:12px 12px 12px 4px;background:var(--blue);display:grid;place-items:center;color:#fff;font-style:normal;font-size:18px;transform:rotate(-6deg)}
+nav ul{display:flex;gap:30px;list-style:none;font-weight:600;font-size:15px}
+nav ul a:hover{color:var(--blue)}
+nav .btn{padding:11px 20px;min-height:46px;box-shadow:3px 3px 0 var(--ink)}
+/* hero */
+.hero{padding:56px 0 90px;position:relative}
+.hero .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(46px,6.6vw,94px);font-weight:900;margin:22px 0 22px}
+.hero h1 .sw{display:inline-block;color:var(--blue);min-width:4.2ch}
+.hero h1 .sw .cur{display:inline-block;width:.08em;height:.8em;background:var(--blue);margin-left:.04em;vertical-align:-.05em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero p.lead{font-size:19px;color:var(--ink2);max-width:520px}
+.hero .cta{display:flex;gap:14px;margin-top:32px;flex-wrap:wrap}
+.proof{display:flex;align-items:center;gap:14px;margin-top:34px;font-size:14.5px;color:var(--ink2)}
+.ava{display:flex}
+.ava span{width:40px;height:40px;border-radius:50%;border:3px solid var(--bg);margin-left:-10px;display:grid;place-items:center;font-weight:800;font-size:13px;font-family:var(--h)}
+.ava span:first-child{margin-left:0}
+.proof b{color:var(--ink)}
+.stage{position:relative;aspect-ratio:1/1.02}
+.blob{position:absolute;inset:8% 6% 6% 10%;background:var(--sun);border-radius:42% 58% 55% 45%/48% 42% 58% 52%;animation:morph 12s ease-in-out infinite;border:2px solid var(--ink)}
+@keyframes morph{50%{border-radius:56% 44% 40% 60%/40% 58% 42% 60%}}
+.kid{position:absolute;inset:12% 12% 0 16%}
+.bub{position:absolute;background:#fff;border:2px solid var(--ink);border-radius:20px;padding:12px 16px;font-weight:600;font-size:15px;box-shadow:4px 4px 0 var(--ink);animation:float 6s ease-in-out infinite;white-space:nowrap}
+.bub small{display:block;font-weight:500;color:var(--ink2);font-size:12.5px}
+.bub.b1{left:-4%;top:14%;border-bottom-left-radius:4px}
+.bub.b2{right:-2%;top:6%;background:var(--lime);animation-delay:-2s;border-bottom-right-radius:4px}
+.bub.b3{right:2%;bottom:16%;animation-delay:-4s;display:flex;align-items:center;gap:10px}
+.bub.b3 .st{font-size:28px;font-family:var(--h);font-weight:900;color:var(--blue)}
+@keyframes float{50%{transform:translateY(-12px) rotate(-1deg)}}
+.spark{position:absolute;width:44px;animation:spin 9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* ticker */
+.ticker{background:var(--ink);color:#fff;padding:18px 0;overflow:hidden;transform:rotate(-1.6deg);margin:0 -20px;border-block:2px solid var(--ink)}
+.ticker .tr{display:flex;width:max-content;animation:tk 30s linear infinite;font-family:var(--h);font-weight:800;font-size:clamp(22px,2.6vw,32px)}
+.ticker span{padding:0 24px;display:flex;align-items:center;gap:48px;white-space:nowrap}
+.ticker span::after{content:"";width:16px;height:16px;border-radius:50%;background:var(--lime)}
+@keyframes tk{to{transform:translateX(-50%)}}
+section{padding:clamp(80px,10vw,130px) 0}
+.rv{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:46px}
+.sh p{color:var(--ink2);max-width:420px;font-size:17px}
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.bx{border:2px solid var(--ink);border-radius:var(--r);padding:28px;background:#fff;position:relative;overflow:hidden;transition:transform .4s var(--spring)}
+.bx:hover{transform:translateY(-6px) rotate(-.4deg)}
+.bx h3{font-size:26px;font-weight:800;margin-bottom:8px}
+.bx p{color:var(--ink2);font-size:15.5px}
+.bx.a{grid-column:span 3;background:var(--blue);color:#fff}.bx.a p{color:#DCE2FF}
+.bx.b{grid-column:span 3;background:var(--lime)}
+.bx.c{grid-column:span 2}.bx.d{grid-column:span 2;background:var(--pink)}.bx.d p{color:#3B1729}.bx.e{grid-column:span 2;background:var(--mint)}.bx.e p{color:#123D30}
+.bx .big{font-family:var(--h);font-size:84px;font-weight:900;line-height:1;margin-bottom:6px}
+.chat{margin-top:20px;display:flex;flex-direction:column;gap:8px}
+.chat span{align-self:flex-start;background:rgba(255,255,255,.16);padding:9px 14px;border-radius:16px 16px 16px 4px;font-size:14.5px}
+.chat span.me{align-self:flex-end;background:#fff;color:var(--ink);border-radius:16px 16px 4px 16px}
+.bars{display:flex;align-items:end;gap:8px;height:90px;margin-top:18px}
+.bars i{flex:1;background:var(--ink);border-radius:8px 8px 3px 3px;height:var(--v);transform:scaleY(0);transform-origin:bottom;transition:transform 1s var(--spring)}
+.in .bars i{transform:scaleY(1)}
+.bars i:nth-child(2){transition-delay:.1s}.bars i:nth-child(3){transition-delay:.2s}.bars i:nth-child(4){transition-delay:.3s}.bars i:nth-child(5){transition-delay:.4s}
+/* test */
+.test{background:var(--ink);color:#fff;border-radius:40px;padding:clamp(28px,5vw,64px);display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(30px,5vw,70px);position:relative;overflow:hidden}
+.test::after{content:"";position:absolute;width:380px;height:380px;border-radius:50%;background:var(--blue);filter:blur(120px);opacity:.5;right:-120px;top:-120px;pointer-events:none}
+.test h2{color:#fff}
+.test .mark::before{background:var(--blue)}
+.test .side p{color:#B9B9C6;margin-top:18px;font-size:17px}
+.tbox{background:#22222A;border:1.5px solid #34343F;border-radius:28px;padding:clamp(22px,3.4vw,36px);position:relative;z-index:1;min-height:420px;display:flex;flex-direction:column}
+.tprog{display:flex;gap:6px;margin-bottom:24px}
+.tprog i{flex:1;height:6px;border-radius:6px;background:#34343F;overflow:hidden;position:relative}
+.tprog i.on::after{content:"";position:absolute;inset:0;background:var(--lime);animation:fill .5s var(--ease) both}
+@keyframes fill{from{transform:scaleX(0);transform-origin:left}}
+.tq{animation:qin .45s var(--ease)}
+@keyframes qin{from{opacity:0;transform:translateX(24px)}}
+.tq .n{font-size:13px;color:#9A9AAA;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.tq h3{font-size:clamp(22px,2.4vw,30px);font-weight:700;margin:10px 0 22px;line-height:1.25}
+.tq h3 u{text-decoration:none;border-bottom:3px dashed var(--lime)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opts button{padding:16px;border-radius:16px;border:1.5px solid #3E3E4A;text-align:left;font-weight:600;transition:all .2s;min-height:56px;font-size:16px}
+.opts button:hover{border-color:var(--lime);background:#2A2A33}
+.opts button.ok{background:var(--mint);color:var(--ink);border-color:var(--mint)}
+.opts button.no{background:#FF5C7A;color:#fff;border-color:#FF5C7A;animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.res{text-align:center;margin:auto;animation:qin .5s var(--ease)}
+.res .lvl{font-family:var(--h);font-size:110px;font-weight:900;line-height:1;color:var(--lime);margin:8px 0}
+.res p{color:#B9B9C6;max-width:380px;margin:0 auto 22px}
+.res .btn{box-shadow:4px 4px 0 var(--lime);border-color:var(--lime)}
+/* courses */
+.courses{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.course{border:2px solid var(--ink);border-radius:var(--r);background:#fff;overflow:hidden;display:flex;flex-direction:column;transition:transform .4s var(--spring),box-shadow .4s var(--ease)}
+.course:hover{transform:translate(-4px,-4px);box-shadow:8px 8px 0 var(--ink)}
+.course .top{height:170px;position:relative;border-bottom:2px solid var(--ink);display:grid;place-items:center;overflow:hidden}
+.course .top svg{width:150px;transition:transform .6s var(--spring)}
+.course:hover .top svg{transform:scale(1.1) rotate(-6deg)}
+.course .lv{position:absolute;left:16px;top:16px;background:#fff;border:1.5px solid var(--ink);padding:4px 10px;border-radius:999px;font-size:12.5px;font-weight:700}
+.course .body{padding:24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.course h3{font-size:25px;font-weight:800}
+.course p{color:var(--ink2);font-size:15px}
+.course .meta{display:flex;gap:14px;font-size:13.5px;font-weight:600;color:var(--ink2);margin-top:auto;padding-top:10px;flex-wrap:wrap}
+.course.hl{outline:4px solid var(--lime);outline-offset:4px}
+/* teachers */
+.teach{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.t{text-align:left}
+.t .ph{aspect-ratio:1/1.12;border-radius:var(--r);border:2px solid var(--ink);position:relative;overflow:hidden;display:grid;place-items:end center}
+.t .ph svg{width:82%}
+.t .fl{position:absolute;right:12px;top:12px;background:#fff;border:1.5px solid var(--ink);border-radius:999px;padding:4px 10px;font-size:12.5px;font-weight:700}
+.t h3{font-size:21px;font-weight:800;margin-top:14px}
+.t p{color:var(--ink2);font-size:14.5px}
+/* pricing */
+.pt{display:flex;justify-content:center;margin-bottom:40px}
+.sw2{display:inline-flex;background:#fff;border:2px solid var(--ink);border-radius:18px;padding:5px;position:relative}
+.sw2 button{position:relative;z-index:1;padding:12px 22px;border-radius:13px;font-weight:700;min-height:48px;transition:color .3s}
+.sw2 button[aria-pressed=true]{color:#fff}
+.sw2 .k{position:absolute;top:5px;bottom:5px;left:5px;border-radius:13px;background:var(--ink);transition:transform .45s var(--spring),width .45s var(--spring)}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+.plan{border:2px solid var(--ink);border-radius:var(--r);background:#fff;padding:30px;display:flex;flex-direction:column;gap:14px;position:relative}
+.plan.pop{background:var(--blue);color:#fff;transform:translateY(-12px);box-shadow:8px 8px 0 var(--ink)}
+.plan.pop .pill{position:absolute;top:-16px;left:30px;background:var(--lime);color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:4px 12px;font-weight:800;font-size:13px}
+.plan h3{font-size:24px;font-weight:800}
+.plan .pr{font-family:var(--h);font-size:56px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+.plan .pr small{font-size:16px;font-weight:600;opacity:.7}
+.plan ul{list-style:none;display:grid;gap:9px;font-size:15px;margin-bottom:8px}
+.plan li{display:flex;gap:10px}
+.plan li::before{content:"";width:20px;height:20px;flex:none;border-radius:50%;background:var(--lime) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Cpath d='M2 6.5l2.5 2.5L10 3.5' stroke='%2317171C' stroke-width='2' fill='none'/%3E%3C/svg%3E") center no-repeat;margin-top:2px}
+.plan .per{font-size:14px;opacity:.75}
+.plan .btn{margin-top:auto}
+.plan.pop .btn{background:#fff;color:var(--ink)}
+/* faq */
+.faq{max-width:860px;margin:0 auto}
+.faq details{border-bottom:2px solid var(--ink)}
+.faq summary{list-style:none;cursor:pointer;padding:24px 0;font-family:var(--h);font-weight:700;font-size:clamp(19px,2vw,24px);display:flex;justify-content:space-between;gap:20px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary i{width:40px;height:40px;flex:none;border-radius:12px;border:2px solid var(--ink);display:grid;place-items:center;transition:transform .4s var(--spring),background .3s}
+.faq summary i::before{content:"+";font-style:normal;font-size:22px;font-weight:700}
+.faq details[open] summary i{transform:rotate(45deg);background:var(--lime)}
+.faq details p{padding:0 0 24px;color:var(--ink2);max-width:700px}
+/* signup */
+.sign{background:var(--lime);border:2px solid var(--ink);border-radius:40px;padding:clamp(28px,5vw,64px);display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;position:relative;overflow:hidden}
+.sign form{background:#fff;border:2px solid var(--ink);border-radius:28px;padding:28px;display:grid;gap:14px;box-shadow:8px 8px 0 var(--ink);position:relative}
+.fi label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+.fi input{width:100%;border:2px solid var(--line);border-radius:14px;padding:14px 16px;min-height:54px;background:var(--bg)}
+.fi input:focus{border-color:var(--blue);outline:none}
+.fi input[aria-invalid=true]{border-color:#E5484D}
+.fi .err{font-size:13px;color:#D63848;display:block;min-height:16px;margin-top:2px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{padding:10px 14px;border-radius:12px;border:2px solid var(--line);font-weight:600;font-size:14.5px;min-height:44px}
+.chips button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
+.ok{position:absolute;inset:0;background:#fff;border-radius:26px;display:grid;place-items:center;text-align:center;padding:24px;opacity:0;pointer-events:none;transition:opacity .4s}
+.ok.on{opacity:1;pointer-events:auto}
+.ok h3{font-size:34px;font-weight:900;margin:10px 0 8px}
+.ok p{color:var(--ink2)}
+footer{padding:60px 0 34px;border-top:2px solid var(--ink);margin-top:clamp(80px,10vw,130px)}
+.ft{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:flex-start}
+.ft p{color:var(--ink2);font-size:14.5px;max-width:360px;margin-top:10px}
+.ft ul{list-style:none;display:grid;gap:6px;font-weight:600;font-size:15px}
+.legal{margin-top:40px;color:var(--ink2);font-size:13px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:1000px){
+  nav ul{display:none}
+  .hero .grid,.test,.sign{grid-template-columns:1fr}
+  .stage{max-width:520px;margin:0 auto;width:100%}
+  .bx.a,.bx.b{grid-column:span 6}.bx.c,.bx.d,.bx.e{grid-column:span 3}.bx.e{grid-column:span 6}
+  .courses,.plans{grid-template-columns:1fr 1fr}
+  .teach{grid-template-columns:1fr 1fr}
+  .plan.pop{transform:none}
+}
+@media (max-width:640px){
+  .bx.c,.bx.d{grid-column:span 6}
+  .courses,.plans{grid-template-columns:1fr}
+  .opts{grid-template-columns:1fr}
+  .bub{font-size:13px;padding:9px 12px}
+  .bub.b1{left:0}.bub.b2{right:0}
+  nav .btn{padding:10px 14px;font-size:14px}
+  .hero h1{font-size:44px}
+  .res .lvl{font-size:84px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.mark::before{transform:scaleX(1)}.bars i{transform:none}}
+</style>
+</head>
+<body>
+<nav id="nav"><div class="wrap in">
+  <a href="#" class="logo"><i>“</i>Говори</a>
+  <ul><li><a href="#why">Чому ми</a></li><li><a href="#test">Тест рівня</a></li><li><a href="#courses">Курси</a></li><li><a href="#price">Ціни</a></li><li><a href="#faq">Питання</a></li></ul>
+  <a href="#sign" class="btn btn-p">Пробний урок</a>
+</div></nav>
+
+<header class="hero"><div class="wrap grid">
+  <div>
+    <span class="tag">🇬🇧 Онлайн-школа для 12–17 років</span>
+    <h1>Англійська, якою хочеться <span class="sw" id="sw">говорити</span></h1>
+    <p class="lead">Живі уроки в мінігрупах до 6 людей, теми про ігри, музику й TikTok, а не про «London is the capital». Перші результати вже за місяць.</p>
+    <div class="cta"><a href="#sign" class="btn btn-p">Безкоштовний урок →</a><a href="#test" class="btn btn-w">Пройти тест рівня</a></div>
+    <div class="proof"><div class="ava"><span style="background:var(--pink)">ОК</span><span style="background:var(--mint)">ДМ</span><span style="background:var(--sun)">СВ</span><span style="background:var(--lime)">+</span></div><span><b>1 240 учнів</b> уже говорять<br>⭐ 4,9 середня оцінка уроків</span></div>
+  </div>
+  <div class="stage" aria-hidden="true">
+    <div class="blob"></div>
+    <svg class="kid" viewBox="0 0 400 420">
+      <path d="M90 420c0-90 50-140 110-140s110 50 110 140z" fill="#3D5AFE" stroke="#17171C" stroke-width="4"/>
+      <path d="M160 300l40 40 40-40" fill="none" stroke="#17171C" stroke-width="4"/>
+      <rect x="178" y="240" width="44" height="56" rx="14" fill="#F2B48C" stroke="#17171C" stroke-width="4"/>
+      <circle cx="200" cy="180" r="86" fill="#F7C6A1" stroke="#17171C" stroke-width="4"/>
+      <path d="M112 170c-6-70 50-110 102-100 50 8 84 50 72 104-14-30-40-46-62-48 8 12 6 22 0 30-22-28-62-36-90-10-8 6-14 14-22 24z" fill="#2A2233" stroke="#17171C" stroke-width="4" stroke-linejoin="round"/>
+      <g class="eyes"><circle cx="232" cy="190" r="8" fill="#17171C"><animate attributeName="r" values="8;8;1;8;8" keyTimes="0;.46;.5;.54;1" dur="4s" repeatCount="indefinite"/></circle></g>
+      <circle cx="170" cy="190" r="8" fill="#17171C"><animate attributeName="r" values="8;8;1;8;8" keyTimes="0;.46;.5;.54;1" dur="4s" repeatCount="indefinite"/></circle>
+      <path d="M176 222q24 22 50 0" fill="#fff" stroke="#17171C" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="148" cy="214" r="10" fill="#FF7AB6" opacity=".5"/><circle cx="254" cy="214" r="10" fill="#FF7AB6" opacity=".5"/>
+      <path d="M104 150a96 96 0 0 1 192 0" fill="none" stroke="#17171C" stroke-width="10" stroke-linecap="round"/>
+      <rect x="88" y="148" width="34" height="58" rx="14" fill="#C6F432" stroke="#17171C" stroke-width="4"/>
+      <rect x="278" y="148" width="34" height="58" rx="14" fill="#C6F432" stroke="#17171C" stroke-width="4"/>
+      <path d="M100 200q-8 40 40 50" fill="none" stroke="#17171C" stroke-width="4"/><circle cx="146" cy="252" r="7" fill="#17171C"/>
+    </svg>
+    <div class="bub b1">How was your weekend?<small>Speaking club · 18:00</small></div>
+    <div class="bub b2">I nailed it! 🎉</div>
+    <div class="bub b3"><span class="st">B1</span><span>рівень за<br>4 місяці</span></div>
+    <svg class="spark" style="left:6%;bottom:12%" viewBox="0 0 44 44"><path d="M22 0l5 17 17 5-17 5-5 17-5-17L0 22l17-5z" fill="#FF7AB6" stroke="#17171C" stroke-width="2"/></svg>
+    <svg class="spark" style="right:14%;top:40%;width:30px;animation-duration:12s" viewBox="0 0 44 44"><path d="M22 0l5 17 17 5-17 5-5 17-5-17L0 22l17-5z" fill="#fff" stroke="#17171C" stroke-width="2"/></svg>
+  </div>
+</div></header>
+
+<div class="ticker" aria-hidden="true"><div class="tr"><span>Speaking clubs</span><span>Ігри та квести</span><span>Підготовка до НМТ</span><span>Native speakers</span><span>Домашка в додатку</span><span>Speaking clubs</span><span>Ігри та квести</span><span>Підготовка до НМТ</span><span>Native speakers</span><span>Домашка в додатку</span></div></div>
+
+<section id="why"><div class="wrap">
+  <div class="sh"><h2 class="rv">Чому з нами <span class="mark">не нудно</span></h2><p class="rv">Ми будуємо уроки навколо розмови. Граматика з'являється тоді, коли вона справді потрібна, щоб сказати думку.</p></div>
+  <div class="bento">
+    <div class="bx a rv"><h3>80% уроку — учень говорить</h3><p>Викладач лише направляє. Ніяких лекцій на 45 хвилин.</p><div class="chat"><span>What would you do with a million dollars?</span><span class="me">I'd build my own gaming studio!</span><span>Nice! Why "would", not "will"? 🤔</span></div></div>
+    <div class="bx b rv"><h3>Видно прогрес щомісяця</h3><p>Звіт для батьків: слова, швидкість мовлення, помилки, що повторюються.</p><div class="bars"><i style="--v:28%"></i><i style="--v:42%"></i><i style="--v:55%"></i><i style="--v:71%"></i><i style="--v:92%"></i></div></div>
+    <div class="bx c rv"><div class="big">6</div><h3>учнів у групі</h3><p>Кожен говорить, ніхто не ховається за камерою.</p></div>
+    <div class="bx d rv"><div class="big">60′</div><h3>урок онлайн</h3><p>Zoom, інтерактивна дошка і міні-ігри прямо на уроці.</p></div>
+    <div class="bx e rv"><div class="big">24/7</div><h3>домашка в додатку</h3><p>Короткі завдання по 10 хвилин із перевіркою вимови.</p></div>
+  </div>
+</div></section>
+
+<section id="test" style="padding-top:0"><div class="wrap">
+  <div class="test rv">
+    <div class="side"><span class="tag" style="background:transparent;color:#fff;border-color:#fff">⏱ 1 хвилина</span><h2 style="margin-top:20px">Дізнайся свій <span class="mark">рівень</span></h2><p>5 питань, без реєстрації. Після тесту підкажемо, з якого курсу почати.</p></div>
+    <div class="tbox" id="tbox" aria-live="polite"></div>
+  </div>
+</div></section>
+
+<section id="courses" style="padding-top:0"><div class="wrap">
+  <div class="sh"><h2 class="rv">Курси під <span class="mark">твій рівень</span></h2><p class="rv">Старт нових груп щопонеділка. Можна перейти на інший курс у будь-який момент.</p></div>
+  <div class="courses" id="courseList"></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="sh"><h2 class="rv">Викладачі, з якими <span class="mark">цікаво</span></h2><p class="rv">Сертифікати CELTA, IELTS 8+ і головне — вміння говорити з підлітками їхньою мовою.</p></div>
+  <div class="teach" id="teach"></div>
+</div></section>
+
+<section id="price" style="padding-top:0"><div class="wrap">
+  <div class="sh" style="justify-content:center;text-align:center"><h2 class="rv">Прозорі <span class="mark">ціни</span></h2></div>
+  <div class="pt rv"><div class="sw2" id="sw2"><span class="k" id="knob"></span><button aria-pressed="true" data-m="1">Щомісяця</button><button aria-pressed="false" data-m=".85">За 3 місяці −15%</button></div></div>
+  <div class="plans" id="plans"></div>
+</div></section>
+
+<section id="faq" style="padding-top:0"><div class="wrap faq">
+  <h2 class="rv" style="text-align:center;margin-bottom:40px">Часті <span class="mark">питання</span></h2>
+  <details class="rv"><summary>Як проходить пробний урок?<i></i></summary><p>30 хвилин у Zoom з викладачем: знайомство, коротка розмова і визначення рівня. Після уроку ви отримуєте рекомендацію щодо курсу. Це безкоштовно й ні до чого не зобов'язує.</p></details>
+  <details class="rv"><summary>А якщо дитина пропустить урок?<i></i></summary><p>Запис уроку з'являється в особистому кабінеті, а пропущену тему можна відпрацювати на speaking club.</p></details>
+  <details class="rv"><summary>Чи можна повернути гроші?<i></i></summary><p>Так, за невикористані уроки повертаємо кошти протягом 5 робочих днів.</p></details>
+  <details class="rv"><summary>Готуєте до НМТ і міжнародних іспитів?<i></i></summary><p>Так, є окремий курс підготовки до НМТ з англійської та модулі під IELTS для старшокласників.</p></details>
+</div></section>
+
+<section id="sign" style="padding:0"><div class="wrap">
+  <div class="sign rv">
+    <div><h2>Перший урок —<br>безкоштовно</h2><p style="font-size:18px;margin-top:16px;max-width:420px">Залиш контакти, і ми підберемо зручний час. Займає 2 хвилини, дзвонимо лише раз.</p></div>
+    <form id="form" novalidate>
+      <div class="fi"><label for="nm">Ім'я учня</label><input id="nm" autocomplete="given-name"><span class="err"></span></div>
+      <div class="fi"><label for="ph">Телефон батьків</label><input id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="+380"><span class="err"></span></div>
+      <div class="fi"><label>Вік</label><div class="chips" id="age"><button type="button" aria-pressed="false">12–13</button><button type="button" aria-pressed="true">14–15</button><button type="button" aria-pressed="false">16–17</button></div></div>
+      <button class="btn btn-p" style="margin-top:6px">Записатися на урок →</button>
+      <div class="ok" id="ok" aria-live="polite"><div><div style="font-size:54px">🎉</div><h3>Ура, до зустрічі!</h3><p id="okTxt"></p></div></div>
+    </form>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="ft"><div><a href="#" class="logo"><i>“</i>Говори</a><p>Онлайн-школа англійської для підлітків. Демо-сайт для портфоліо — школа, викладачі, ціни та відгуки вигадані.</p></div>
+  <ul><li><a href="#courses">Курси</a></li><li><a href="#price">Ціни</a></li><li><a href="#faq">Питання</a></li></ul>
+  <ul><li><a href="#">Instagram</a></li><li><a href="#">TikTok</a></li><li><a href="#">Telegram</a></li></ul></div>
+  <div class="legal"><span>© 2026 Говори. Демо-проєкт.</span><span>Зроблено з ☕ для портфоліо</span></div>
+</div></footer>
+
+<script>
+const $=id=>document.getElementById(id);const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+addEventListener('scroll',()=>$('nav').classList.toggle('s',scrollY>10),{passive:true});
+// typewriter
+(()=>{const W=['говорити','жартувати','думати','мріяти'];const el=$('sw');if(RM){el.textContent=W[0];return}let i=0,j=W[0].length,del=true;el.innerHTML=W[0]+'<span class="cur"></span>';
+ const tick=()=>{const w=W[i];if(del){j--;if(j<0){del=false;i=(i+1)%W.length;j=0}}else{j++;if(j>W[i].length){del=true;setTimeout(tick,1800);return}}el.innerHTML=(W[i].slice(0,Math.max(0,j)))+'<span class="cur"></span>';setTimeout(tick,del?55:95)};setTimeout(tick,2200)})();
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+const watch=()=>document.querySelectorAll('.rv:not(.in)').forEach(el=>io.observe(el));
+// courses
+const ART={
+ a:'<svg viewBox="0 0 150 120"><rect x="20" y="20" width="110" height="80" rx="14" fill="#fff" stroke="#17171C" stroke-width="3"/><path d="M40 50h70M40 68h46" stroke="#17171C" stroke-width="5" stroke-linecap="round"/><circle cx="118" cy="22" r="16" fill="#C6F432" stroke="#17171C" stroke-width="3"/><text x="118" y="28" text-anchor="middle" font-family="Rubik" font-weight="900" font-size="16">A</text></svg>',
+ b:'<svg viewBox="0 0 150 120"><path d="M20 30a12 12 0 0 1 12-12h70a12 12 0 0 1 12 12v34a12 12 0 0 1-12 12H52l-20 16V76h0a12 12 0 0 1-12-12z" fill="#fff" stroke="#17171C" stroke-width="3"/><path d="M62 44a12 12 0 0 1 12-12h50a12 12 0 0 1 12 12v26a12 12 0 0 1-12 12v14l-16-14H74a12 12 0 0 1-12-12z" fill="#FFC83D" stroke="#17171C" stroke-width="3"/><circle cx="84" cy="57" r="4"/><circle cx="99" cy="57" r="4"/><circle cx="114" cy="57" r="4"/></svg>',
+ c:'<svg viewBox="0 0 150 120"><rect x="30" y="16" width="90" height="96" rx="10" fill="#fff" stroke="#17171C" stroke-width="3"/><path d="M48 40l8 8 14-14M48 66l8 8 14-14" fill="none" stroke="#3D5AFE" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M80 44h24M80 70h24" stroke="#17171C" stroke-width="5" stroke-linecap="round"/><circle cx="116" cy="96" r="20" fill="#FF7AB6" stroke="#17171C" stroke-width="3"/><path d="M108 96l6 6 10-12" fill="none" stroke="#17171C" stroke-width="4" stroke-linecap="round"/></svg>'};
+const C=[['Starter','A1–A2','#C6F432','a','Для тих, хто знає трохи слів, але боїться говорити. Базова граматика через ігри.','6 міс.','2 уроки/тиж.'],['Speak Up','B1','#FFC83D','b','Розмовний курс: дебати, рольові ігри, сленг і реальні ситуації з подорожей.','5 міс.','2 уроки/тиж.'],['НМТ Pro','B2+','#FF7AB6','c','Підготовка до НМТ: формат тестів, пробні іспити і розбір кожної помилки.','4 міс.','3 уроки/тиж.']];
+$('courseList').innerHTML=C.map(c=>`<article class="course rv" data-lv="${c[1]}"><div class="top" style="background:${c[2]}"><span class="lv">${c[1]}</span>${ART[c[3]]}</div><div class="body"><h3>${c[0]}</h3><p>${c[4]}</p><div class="meta"><span>🗓 ${c[5]}</span><span>⏱ ${c[6]}</span><span>👥 до 6 учнів</span></div></div></article>`).join('');
+// teachers
+const face=(skin,hair,shirt,h)=>`<svg viewBox="0 0 200 200"><path d="M30 200c0-50 30-78 70-78s70 28 70 78z" fill="${shirt}" stroke="#17171C" stroke-width="3"/><rect x="86" y="104" width="28" height="30" rx="10" fill="${skin}" stroke="#17171C" stroke-width="3"/><circle cx="100" cy="80" r="46" fill="${skin}" stroke="#17171C" stroke-width="3"/>${h}<circle cx="84" cy="84" r="4.5" fill="#17171C"/><circle cx="116" cy="84" r="4.5" fill="#17171C"/><path d="M88 102q12 10 24 0" fill="none" stroke="#17171C" stroke-width="3" stroke-linecap="round"/></svg>`;
+const T=[['Олена К.','CELTA, 8 років досвіду','#C6F432','🇺🇦 UA',face('#F7C6A1','','#3D5AFE','<path d="M52 82c-4-40 24-60 52-58 30 2 48 26 44 58-10-20-30-30-50-30-20 0-36 12-46 30z" fill="#7A3E1D" stroke="#17171C" stroke-width="3"/><path d="M52 82c-6 30-2 56 10 70M148 82c6 30 2 56-10 70" fill="none" stroke="#7A3E1D" stroke-width="12" stroke-linecap="round"/>')],
+ ['James W.','Native speaker, Лондон','#FFC83D','🇬🇧 UK',face('#E9B48F','','#17171C','<path d="M56 70c4-30 30-42 52-40 26 2 40 20 38 40-14-10-30-14-46-12-18 2-32 6-44 12z" fill="#D9A441" stroke="#17171C" stroke-width="3"/>')],
+ ['Марія Д.','IELTS 8.5, підготовка до НМТ','#FF7AB6','🇺🇦 UA',face('#F5CBA7','','#5FE0B7','<path d="M54 80c-2-34 22-52 48-50 28 2 46 22 44 50-8-6-20-24-44-26-22 0-38 14-48 26z" fill="#1E1B24" stroke="#17171C" stroke-width="3"/><circle cx="100" cy="30" r="16" fill="#1E1B24" stroke="#17171C" stroke-width="3"/>')],
+ ['Андрій П.','Speaking clubs і дебати','#5FE0B7','🇺🇦 UA',face('#EDBB94','','#FFC83D','<path d="M56 74c0-28 22-44 46-44 26 0 44 18 42 44-6-8-14-14-26-16 4 6 2 12-2 14-12-12-36-14-60 2z" fill="#3B2A20" stroke="#17171C" stroke-width="3"/><rect x="70" y="76" width="26" height="18" rx="7" fill="none" stroke="#17171C" stroke-width="3"/><rect x="104" y="76" width="26" height="18" rx="7" fill="none" stroke="#17171C" stroke-width="3"/><path d="M96 84h8" stroke="#17171C" stroke-width="3"/>')]];
+$('teach').innerHTML=T.map((t,i)=>`<div class="t rv" style="transition-delay:${i*.08}s"><div class="ph" style="background:${t[2]}"><span class="fl">${t[3]}</span>${t[4]}</div><h3>${t[0]}</h3><p>${t[1]}</p></div>`).join('');
+// pricing
+const P=[['Мінігрупа','до 6 учнів',2400,['8 уроків на місяць','Speaking club щотижня','Домашка в додатку']],['Пара','2 учні + викладач',3600,['8 уроків на місяць','Програма під вас двох','Звіт для батьків щомісяця','Запис кожного уроку'],1],['Індивідуально','1 на 1',5200,['8 уроків на місяць','Гнучкий розклад','Підготовка до іспитів','Звіт для батьків щомісяця']]];
+let mult=1;const rp=()=>{$('plans').innerHTML=P.map(p=>`<div class="plan ${p[4]?'pop':''}">${p[4]?'<span class="pill">Обирають найчастіше</span>':''}<h3>${p[0]}</h3><span class="per">${p[1]}</span><div class="pr" data-v="${Math.round(p[2]*mult/10)*10}">${(Math.round(p[2]*mult/10)*10).toLocaleString('uk-UA')}<small> ₴/міс</small></div><ul>${p[3].map(x=>`<li>${x}</li>`).join('')}</ul><a href="#sign" class="btn ${p[4]?'':'btn-w'}">Почати з пробного</a></div>`).join('')};rp();
+const knob=()=>{const b=$('sw2').querySelector('[aria-pressed=true]');$('knob').style.width=b.offsetWidth+'px';$('knob').style.transform=`translateX(${b.offsetLeft-5}px)`};
+$('sw2').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('sw2').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));const from=mult;mult=+b.dataset.m;knob();
+  document.querySelectorAll('.plan .pr').forEach((el,i)=>{const a=Math.round(P[i][2]*from/10)*10,z=Math.round(P[i][2]*mult/10)*10,t0=performance.now();const f=t=>{const p=RM?1:Math.min(1,(t-t0)/500);el.firstChild.textContent=(Math.round((a+(z-a)*p)/10)*10).toLocaleString('uk-UA');if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)})};
+addEventListener('load',knob);addEventListener('resize',knob);document.fonts?.ready.then(knob);
+// level test
+const Q=[['She ___ to school every day.',['go','goes','going','gone'],1],['I ___ my homework yet.',["didn't finish","haven't finished","don't finish","wasn't finish"],1],['If I ___ rich, I would travel the world.',['am','will be','were','be'],2],['The film was ___ boring that we left.',['such','so','too','very'],1],['By next year, she ___ English for five years.',['will study','is studying','will have been studying','has studied'],2]];
+let qi=0,score=0;
+function rt(){const b=$('tbox');const pr=`<div class="tprog">${Q.map((_,i)=>`<i class="${i<qi?'on':''}"></i>`).join('')}</div>`;
+  if(qi<Q.length){const q=Q[qi];b.innerHTML=pr+`<div class="tq"><span class="n">Питання ${qi+1} з ${Q.length}</span><h3>${q[0].replace('___','<u>&nbsp;___&nbsp;</u>')}</h3><div class="opts">${q[1].map((o,i)=>`<button data-i="${i}">${o}</button>`).join('')}</div></div>`}
+  else{const L=['A1','A2','B1','B1+','B2','B2+'][score];const lv=score<=1?'A1–A2':score<=3?'B1':'B2+';const c=C.find(x=>x[1]===lv)||C[0];
+    b.innerHTML=pr+`<div class="res"><span class="n" style="color:#9A9AAA;font-weight:600;letter-spacing:.08em;font-size:13px">ТВІЙ ОРІЄНТОВНИЙ РІВЕНЬ</span><div class="lvl">${L}</div><p>${score}/5 правильних. Радимо почати з курсу «${c[0]}». Точний рівень визначимо на пробному уроці.</p><a href="#courses" class="btn btn-p" id="toC">Подивитись курс →</a><button class="btn" style="border-color:#3E3E4A;color:#fff;margin-left:8px" id="re">Ще раз</button></div>`;
+    $('toC').onclick=()=>{document.querySelectorAll('.course').forEach(x=>x.classList.toggle('hl',x.dataset.lv===c[1]))};$('re').onclick=()=>{qi=0;score=0;rt()}}}
+$('tbox').addEventListener('click',e=>{const b=e.target.closest('.opts button');if(!b||b.parentElement.dataset.done)return;b.parentElement.dataset.done=1;const q=Q[qi],ok=+b.dataset.i===q[2];
+  b.classList.add(ok?'ok':'no');if(!ok)b.parentElement.children[q[2]].classList.add('ok');if(ok)score++;setTimeout(()=>{qi++;rt()},RM?300:850)});
+rt();
+// form
+$('age').onclick=e=>{const b=e.target.closest('button');if(b)$('age').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
+$('form').onsubmit=e=>{e.preventDefault();let ok=true;[['nm',v=>v.trim().length>1,"Вкажіть ім'я"],['ph',v=>/^\+?3?8?0\d{9}$/.test(v.replace(/[\s()-]/g,'')),'Формат: +380 XX XXX XX XX']].forEach(([id,f,m])=>{const el=$(id),bad=!f(el.value);el.setAttribute('aria-invalid',bad);el.nextElementSibling.textContent=bad?m:'';if(bad&&ok){el.focus();ok=false}});
+  if(ok){$('okTxt').textContent=`${$('nm').value.trim()}, ми зателефонуємо протягом дня, щоб підібрати час уроку.`;$('ok').classList.add('on')}};
+watch();
+</script>
+</body>
+</html>

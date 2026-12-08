@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Жар — ресторан відкритого вогню, Львів</title>
+<meta name="description" content="Ресторан відкритого вогню: меню, бронювання столика, атмосфера. Демо-сайт для портфоліо.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#120D0A;--bg2:#1A1310;--card:#211915;--line:#3A2C24;--t:#F3E9DD;--t2:#B7A797;--fire:#FF6A2B;--ember:#FFB347;--ease:cubic-bezier(.2,.8,.2,1);--serif:'Cormorant',Georgia,serif;--sans:'Manrope',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--bg);color:var(--t);font-size:16.5px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}html{overflow-x:clip}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--ember);outline-offset:4px;border-radius:6px}
+::selection{background:var(--fire);color:#120D0A}
+.wrap{width:min(1240px,100% - 40px);margin:0 auto}
+.eyebrow{font-size:12.5px;letter-spacing:.32em;text-transform:uppercase;color:var(--ember);font-weight:600;display:flex;align-items:center;gap:14px}
+.eyebrow::before{content:"";width:34px;height:1px;background:currentColor}
+h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.01em;line-height:1}
+h2{font-size:clamp(44px,6.4vw,92px)}
+h2 em{font-style:italic;color:var(--ember);font-weight:500}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:17px 30px;border-radius:999px;font-weight:600;font-size:15px;letter-spacing:.02em;transition:transform .3s var(--ease),background .3s,color .3s;min-height:52px}
+.btn-f{background:var(--fire);color:#160E09}
+.btn-f:hover{background:var(--ember);transform:translateY(-2px)}
+.btn-o{border:1px solid var(--line);color:var(--t)}
+.btn-o:hover{border-color:var(--ember);color:var(--ember)}
+.btn svg{width:18px;height:18px;transition:transform .3s var(--ease)}
+.btn:hover svg{transform:translateX(4px)}
+/* nav */
+nav.top{position:fixed;inset:0 0 auto;z-index:50;transition:background .4s,backdrop-filter .4s,padding .4s;padding:22px 0}
+nav.top.s{background:rgba(18,13,10,.82);backdrop-filter:blur(14px);padding:12px 0;border-bottom:1px solid rgba(58,44,36,.6)}
+nav .in{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-family:var(--serif);font-size:34px;font-weight:700;letter-spacing:.02em;display:flex;align-items:center;gap:10px}
+.logo svg{width:26px;height:32px}
+nav ul{display:flex;gap:34px;list-style:none;font-size:14.5px;color:var(--t2)}
+nav ul a{position:relative;padding:6px 0;transition:color .2s}
+nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--ember);transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease)}
+nav ul a:hover{color:var(--t)}
+nav ul a:hover::after{transform:scaleX(1);transform-origin:left}
+nav .btn{padding:12px 22px;min-height:44px}
+.burger{display:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line)}
+.burger i{display:block;width:16px;height:1.5px;background:var(--t);margin:4px auto;transition:transform .3s}
+/* hero */
+.hero{min-height:min(100svh,980px);position:relative;display:grid;align-items:end;padding:140px 0 64px;overflow:hidden;isolation:isolate}
+#embers{position:absolute;inset:0;z-index:-1;width:100%;height:100%}
+.hero::before{content:"";position:absolute;left:50%;bottom:-38vh;width:120vw;height:80vh;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(255,106,43,.42),rgba(255,106,43,.08) 55%,transparent);z-index:-2;animation:breathe 5s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.75;transform:translateX(-50%) scale(1.05)}}
+.hero h1{font-size:clamp(64px,13.5vw,214px);line-height:.86;letter-spacing:-.03em}
+.hero h1 .l{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 .l span{display:inline-block;transform:translateY(105%);animation:rise 1.2s var(--ease) forwards}
+.hero h1 .l:nth-child(2) span{animation-delay:.12s}
+.hero h1 em{font-style:italic;font-weight:500;color:var(--ember)}
+@keyframes rise{to{transform:none}}
+.hero-row{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end;margin-top:34px}
+.hero p.lead{max-width:470px;color:var(--t2);font-size:18px;opacity:0;animation:fade 1s .6s forwards}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end;opacity:0;animation:fade 1s .75s forwards}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero-meta{display:flex;gap:44px;margin-top:56px;padding-top:24px;border-top:1px solid var(--line);font-size:14px;color:var(--t2);flex-wrap:wrap;opacity:0;animation:fade 1s .9s forwards}
+.hero-meta b{display:block;color:var(--t);font-family:var(--serif);font-size:28px;font-weight:600;line-height:1.1}
+.open-now{display:inline-flex;align-items:center;gap:8px;color:var(--t)}
+.open-now i{width:8px;height:8px;border-radius:50%;background:#5BD08A;box-shadow:0 0 0 0 rgba(91,208,138,.6);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 10px rgba(91,208,138,0)}100%{box-shadow:0 0 0 0 rgba(91,208,138,0)}}
+.hero-art{position:absolute;right:max(20px,calc((100vw - 1240px)/2));top:120px;width:clamp(220px,30vw,420px);aspect-ratio:1;z-index:-1;opacity:0;animation:fade 1.4s .4s forwards}
+.hero-art .ring{position:absolute;inset:0;animation:spin 40s linear infinite}
+.hero-art .core{position:absolute;inset:16%;border-radius:50%;background:radial-gradient(circle at 50% 70%,#7A2E0E 0%,#2A1610 60%,#160F0C 100%);overflow:hidden;box-shadow:0 0 120px -20px rgba(255,106,43,.55)}
+.hero-art .core svg{position:absolute;inset:auto 0 -6%;width:100%}
+@media (max-width:980px){.hero-art{top:96px;right:-40px;opacity:.55!important;width:240px}}
+/* marquee */
+.marq{border-block:1px solid var(--line);overflow:hidden;padding:22px 0;background:var(--bg2)}
+.marq .tr{display:flex;width:max-content;animation:mq 38s linear infinite}
+.marq span{font-family:var(--serif);font-size:clamp(28px,3.6vw,48px);font-style:italic;padding:0 28px;white-space:nowrap;display:flex;align-items:center;gap:56px}
+.marq span::after{content:"✦";font-style:normal;color:var(--fire);font-size:.55em}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* sections */
+section{padding:clamp(90px,12vw,160px) 0}
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+/* story */
+.story{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,7vw,110px);align-items:center}
+.story .art{position:relative;aspect-ratio:4/5;border-radius:220px 220px 22px 22px;background:radial-gradient(120% 70% at 50% 100%,#6B2A10 0%,#2A1610 55%,#1A1310 100%)}
+.story .art svg:not(.badge){position:absolute;inset:auto 0 0;width:100%;border-radius:0 0 22px 22px}
+.story .badge{position:absolute;right:-30px;top:14%;width:132px;height:132px;animation:spin 18s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.story p{color:var(--t2);font-size:18px;margin-top:26px;max-width:520px}
+.story .sig{font-family:var(--serif);font-style:italic;font-size:30px;margin-top:30px;color:var(--t)}
+.story .sig small{display:block;font-family:var(--sans);font-style:normal;font-size:13px;color:var(--t2);letter-spacing:.08em;margin-top:4px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-top:44px}
+.facts div{background:var(--bg);padding:22px}
+.facts b{font-family:var(--serif);font-size:44px;line-height:1;color:var(--ember);display:block}
+.facts span{font-size:13.5px;color:var(--t2)}
+/* menu */
+.menu-head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:46px}
+.tabs{display:flex;gap:6px;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:5px;position:relative;flex-wrap:wrap}
+.tabs button{position:relative;z-index:1;padding:11px 20px;border-radius:999px;font-size:14.5px;font-weight:600;color:var(--t2);transition:color .3s;min-height:44px}
+.tabs button[aria-selected=true]{color:#160E09}
+.tabs .pill{position:absolute;top:5px;left:5px;height:calc(100% - 10px);border-radius:999px;background:var(--ember);transition:transform .5s var(--ease),width .5s var(--ease)}
+.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 70px}
+.dish{display:grid;grid-template-columns:1fr auto;gap:4px 18px;padding:24px 0;border-bottom:1px solid var(--line);position:relative;animation:dish .6s var(--ease) both}
+@keyframes dish{from{opacity:0;transform:translateY(16px)}}
+.dish h3{font-size:28px;font-weight:600;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.dish h3 .tag{font-family:var(--sans);font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:4px 9px;border-radius:999px;border:1px solid var(--fire);color:var(--fire);font-weight:700}
+.dish .pr{font-family:var(--serif);font-size:28px;color:var(--ember);font-weight:600}
+.dish p{grid-column:1/-1;color:var(--t2);font-size:15px}
+.dish .g{font-size:13px;color:#8C7C6D}
+.menu-note{margin-top:36px;color:var(--t2);font-size:14px;display:flex;gap:10px;align-items:center}
+/* fire process */
+.proc{background:var(--bg2);border-block:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:56px;counter-reset:s}
+.step{border:1px solid var(--line);border-radius:22px;padding:28px;background:var(--bg);position:relative;overflow:hidden;transition:transform .5s var(--ease),border-color .4s}
+.step:hover{transform:translateY(-6px);border-color:#6B4330}
+.step::before{counter-increment:s;content:"0" counter(s);font-family:var(--serif);font-size:64px;line-height:1;color:transparent;-webkit-text-stroke:1px #6B4330;display:block;margin-bottom:22px}
+.step h3{font-size:30px;margin-bottom:10px}
+.step p{color:var(--t2);font-size:15px}
+.step .heat{position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--ember),var(--fire));transform:scaleX(var(--h,.2));transform-origin:left;transition:transform 1.4s var(--ease)}
+.step .temp{position:absolute;right:22px;top:28px;font-size:13px;color:var(--ember);font-weight:700;letter-spacing:.06em}
+/* reviews */
+.quotes{position:relative;max-width:980px;margin:0 auto;text-align:center}
+.quote{display:none}
+.quote.on{display:block;animation:fade .8s var(--ease)}
+.quote blockquote{font-family:var(--serif);font-size:clamp(30px,4vw,54px);line-height:1.15;font-style:italic;font-weight:500}
+.quote cite{display:block;margin-top:26px;font-style:normal;color:var(--t2);font-size:15px}
+.dots{display:flex;gap:10px;justify-content:center;margin-top:34px}
+.dots button{width:44px;height:44px;display:grid;place-items:center}
+.dots button i{width:30px;height:2px;background:var(--line);transition:background .3s}
+.dots button[aria-current=true] i{background:var(--ember)}
+/* booking */
+.book{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(40px,6vw,90px);align-items:start}
+.book .info p{color:var(--t2);margin-top:22px;max-width:420px}
+.hours{margin-top:34px;border-top:1px solid var(--line)}
+.hours div{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+.hours div span:first-child{color:var(--t2)}
+.hours .today{color:var(--ember)}
+.form{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(24px,4vw,44px);position:relative;overflow:hidden}
+.form h3{font-size:38px;margin-bottom:6px}
+.form>p{color:var(--t2);font-size:14.5px;margin-bottom:26px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.f label{display:block;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--t2);margin-bottom:8px;font-weight:600}
+.f input,.f select,.f textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-height:52px;transition:border-color .2s;appearance:none}
+.f select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23B7A797' fill='none' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--ember);outline:none}
+.f [aria-invalid=true]{border-color:#E5484D}
+.f .err{font-size:12.5px;color:#FF8A8A;min-height:16px;display:block;margin-top:4px}
+.guests{display:flex;gap:8px;flex-wrap:wrap}
+.guests button{width:48px;height:48px;border-radius:14px;border:1px solid var(--line);font-weight:700;transition:all .2s}
+.guests button[aria-pressed=true]{background:var(--ember);border-color:var(--ember);color:#160E09}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px}
+.slots button{padding:11px 0;border-radius:12px;border:1px solid var(--line);font-size:14.5px;font-weight:600;transition:all .2s;min-height:44px}
+.slots button:disabled{opacity:.3;text-decoration:line-through;cursor:not-allowed}
+.slots button[aria-pressed=true]{background:var(--t);color:var(--bg);border-color:var(--t)}
+.form .btn{width:100%;justify-content:center;margin-top:10px}
+.done{position:absolute;inset:0;background:var(--card);display:grid;place-items:center;text-align:center;padding:30px;opacity:0;pointer-events:none;transition:opacity .5s}
+.done.on{opacity:1;pointer-events:auto}
+.done svg{width:74px;margin:0 auto 18px}
+.done svg path{stroke-dasharray:60;stroke-dashoffset:60;transition:stroke-dashoffset .8s .3s var(--ease)}
+.done.on svg path{stroke-dashoffset:0}
+.done h3{font-size:42px}
+.done p{color:var(--t2);margin-top:10px}
+/* footer */
+footer{border-top:1px solid var(--line);padding:70px 0 34px}
+.ft{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
+.ft h4{font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--t2);margin-bottom:16px;font-weight:600}
+.ft p,.ft a{color:var(--t);font-size:15px;line-height:1.9}
+.ft a:hover{color:var(--ember)}
+.big{font-family:var(--serif);font-size:clamp(90px,22vw,330px);line-height:.8;text-align:center;margin-top:70px;letter-spacing:-.04em;background:linear-gradient(180deg,var(--t) 20%,rgba(243,233,221,.05));-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none}
+.legal{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:#8C7C6D;font-size:13px;margin-top:30px}
+/* cursor glow */
+.glow{position:fixed;width:420px;height:420px;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(closest-side,rgba(255,106,43,.09),transparent);transform:translate(-50%,-50%);left:-500px;top:-500px;transition:opacity .3s}
+@media (max-width:980px){
+  nav ul,nav .in>.btn{display:none}
+  .burger{display:block}
+  nav.open ul{display:flex;position:fixed;inset:72px 16px auto;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;gap:16px;font-size:18px}
+  .hero-row,.story,.book{grid-template-columns:1fr}
+  .hero .cta{justify-content:flex-start}
+  .menu-grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .ft{grid-template-columns:1fr 1fr}
+  .story .art{max-width:440px}
+}
+@media (max-width:560px){
+  .steps{grid-template-columns:1fr}
+  .row{grid-template-columns:1fr}
+  .facts b{font-size:34px}
+  .hero-meta{gap:26px}
+  .dish h3,.dish .pr{font-size:24px}
+  .ft{grid-template-columns:1fr}
+  .tabs button{padding:10px 14px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.hero h1 .l span{transform:none}.hero p.lead,.hero .cta,.hero-meta,.hero-art,.hero .eyebrow{opacity:1!important}.glow{display:none}}
+</style>
+</head>
+<body>
+<div class="glow" id="glow" aria-hidden="true"></div>
+<nav class="top" id="nav">
+  <div class="wrap in">
+    <a href="#" class="logo" aria-label="Жар — на головну"><svg viewBox="0 0 26 32" aria-hidden="true"><path d="M13 1c2 6 9 9 9 18a9 9 0 0 1-18 0c0-4 2-7 4-9 0 3 1 5 3 6-1-6 0-11 2-15z" fill="#FF6A2B"/><path d="M13 14c1 3 4 4 4 8a4 4 0 0 1-8 0c0-2 1-3 2-4 0 1 1 2 2 2 0-2-1-4 0-6z" fill="#FFB347"/></svg>Жар</a>
+    <ul id="menuNav">
+      <li><a href="#story">Історія</a></li>
+      <li><a href="#menu">Меню</a></li>
+      <li><a href="#fire">Вогонь</a></li>
+      <li><a href="#book">Контакти</a></li>
+    </ul>
+    <a href="#book" class="btn btn-f">Забронювати</a>
+    <button class="burger" id="burger" aria-label="Меню" aria-expanded="false"><i></i><i></i></button>
+  </div>
+</nav>
+
+<header class="hero">
+  <canvas id="embers" aria-hidden="true"></canvas>
+  <div class="hero-art" aria-hidden="true">
+    <svg class="ring" viewBox="0 0 400 400"><defs><path id="hr" d="M200 200m-182 0a182 182 0 1 1 364 0a182 182 0 1 1-364 0"/></defs><circle cx="200" cy="200" r="198" fill="none" stroke="#3A2C24"/><circle cx="200" cy="200" r="166" fill="none" stroke="#3A2C24" stroke-dasharray="2 8"/><text font-family="Cormorant" font-style="italic" font-size="21" letter-spacing="4" fill="#B7A797"><textPath href="#hr">дуб · вугілля · попіл · дим · дуб · вугілля · попіл · дим · дуб · вугілля · попіл · дим ·</textPath></text></svg>
+    <div class="core"><svg viewBox="80 140 240 230"><g>
+          <path d="M200 330c-50-40-30-110 10-160 0 50 40 60 40 110 0-30 30-40 40-70 20 60 10 110-30 130z" fill="url(#fl)" opacity=".9"><animate attributeName="d" dur="2.4s" repeatCount="indefinite" values="M200 330c-50-40-30-110 10-160 0 50 40 60 40 110 0-30 30-40 40-70 20 60 10 110-30 130z;M200 330c-60-50-20-120 20-170-10 60 30 70 30 120 10-30 40-40 40-60 10 60 0 100-40 120z;M200 330c-50-40-30-110 10-160 0 50 40 60 40 110 0-30 30-40 40-70 20 60 10 110-30 130z"/></path>
+          <path d="M170 330c-30-30-30-70-10-100 5 30 25 40 25 70 10-20 20-25 25-45 15 40 5 70-20 85z" fill="#FFB347" opacity=".85"><animate attributeName="d" dur="1.8s" repeatCount="indefinite" values="M170 330c-30-30-30-70-10-100 5 30 25 40 25 70 10-20 20-25 25-45 15 40 5 70-20 85z;M170 330c-35-35-25-80-5-110 0 35 20 45 20 75 10-20 25-30 30-45 10 45 0 70-25 80z;M170 330c-30-30-30-70-10-100 5 30 25 40 25 70 10-20 20-25 25-45 15 40 5 70-20 85z"/></path>
+        </g><g fill="#2A1610" stroke="#5A3220" stroke-width="2"><rect x="90" y="330" width="220" height="26" rx="13" transform="rotate(-8 200 343)"/><rect x="90" y="334" width="220" height="26" rx="13" transform="rotate(9 200 347)"/></g></svg></div>
+  </div>
+  <div class="wrap">
+    <p class="eyebrow" style="opacity:0;animation:fade 1s .2s forwards">Ресторан відкритого вогню · Львів</p>
+    <h1 style="margin-top:22px"><span class="l"><span>Все, що</span></span><span class="l"><span>знає <em>вогонь</em></span></span></h1>
+    <div class="hero-row">
+      <p class="lead">Готуємо лише на дубових дровах і вугіллі: стейки сухої витримки, риба з печі, овочі з попелу. Жодного газу, жодних напівфабрикатів.</p>
+      <div class="cta"><a href="#book" class="btn btn-f">Забронювати стіл <svg viewBox="0 0 18 18" fill="none"><path d="M3 9h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.6"/></svg></a><a href="#menu" class="btn btn-o">Дивитись меню</a></div>
+    </div>
+    <div class="hero-meta">
+      <div><b>820°C</b>у серці печі</div>
+      <div><b>45 днів</b>витримки яловичини</div>
+      <div><b id="openTxt">12:00–23:00</b><span class="open-now" id="openNow"><i></i>Відчинено зараз</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="marq" aria-hidden="true"><div class="tr" id="mq"><span>Дим і дуб</span><span>Стейки сухої витримки</span><span>Риба з печі</span><span>Хліб на заквасці</span><span>Вина Закарпаття</span><span>Дим і дуб</span><span>Стейки сухої витримки</span><span>Риба з печі</span><span>Хліб на заквасці</span><span>Вина Закарпаття</span></div></div>
+
+<section id="story">
+  <div class="wrap story">
+    <div class="art rv">
+      <svg viewBox="0 0 400 500" aria-hidden="true">
+        <defs><linearGradient id="fl" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FF6A2B"/><stop offset=".6" stop-color="#FFB347"/><stop offset="1" stop-color="#FFE3A8" stop-opacity="0"/></linearGradient></defs>
+        <g class="flames">
+          <path d="M200 330c-50-40-30-110 10-160 0 50 40 60 40 110 0-30 30-40 40-70 20 60 10 110-30 130z" fill="url(#fl)" opacity=".9"><animate attributeName="d" dur="2.4s" repeatCount="indefinite" values="M200 330c-50-40-30-110 10-160 0 50 40 60 40 110 0-30 30-40 40-70 20 60 10 110-30 130z;M200 330c-60-50-20-120 20-170-10 60 30 70 30 120 10-30 40-40 40-60 10 60 0 100-40 120z;M200 330c-50-40-30-110 10-160 0 50 40 60 40 110 0-30 30-40 40-70 20 60 10 110-30 130z"/></path>
+          <path d="M170 330c-30-30-30-70-10-100 5 30 25 40 25 70 10-20 20-25 25-45 15 40 5 70-20 85z" fill="#FFB347" opacity=".85"><animate attributeName="d" dur="1.8s" repeatCount="indefinite" values="M170 330c-30-30-30-70-10-100 5 30 25 40 25 70 10-20 20-25 25-45 15 40 5 70-20 85z;M170 330c-35-35-25-80-5-110 0 35 20 45 20 75 10-20 25-30 30-45 10 45 0 70-25 80z;M170 330c-30-30-30-70-10-100 5 30 25 40 25 70 10-20 20-25 25-45 15 40 5 70-20 85z"/></path>
+        </g>
+        <g fill="#2A1610" stroke="#5A3220" stroke-width="2"><rect x="90" y="330" width="220" height="26" rx="13" transform="rotate(-8 200 343)"/><rect x="90" y="334" width="220" height="26" rx="13" transform="rotate(9 200 347)"/></g>
+        <path d="M40 370h320l-30 130H70z" fill="#140E0B"/><path d="M40 370h320" stroke="#6B4330" stroke-width="3"/>
+        <g fill="#FFB347">
+          <circle cx="150" cy="200" r="2"><animate attributeName="cy" values="300;120" dur="3s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0" dur="3s" repeatCount="indefinite"/></circle>
+          <circle cx="240" cy="200" r="1.6"><animate attributeName="cy" values="310;100" dur="3.6s" begin="1s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0" dur="3.6s" begin="1s" repeatCount="indefinite"/></circle>
+          <circle cx="205" cy="200" r="2.2"><animate attributeName="cy" values="300;90" dur="4.2s" begin=".5s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0" dur="4.2s" begin=".5s" repeatCount="indefinite"/></circle>
+        </g>
+      </svg>
+      <svg class="badge" viewBox="0 0 132 132" aria-hidden="true"><defs><path id="c" d="M66 66m-50 0a50 50 0 1 1 100 0a50 50 0 1 1-100 0"/></defs><circle cx="66" cy="66" r="64" fill="#120D0A" stroke="#3A2C24"/><text font-family="Manrope" font-size="10.5" letter-spacing="3.2" fill="#FFB347" font-weight="700"><textPath href="#c">ЖИВИЙ ВОГОНЬ · З 2019 · ЛЬВІВ ·</textPath></text><path d="M66 48c3 7 10 10 10 19a10 10 0 0 1-20 0c0-4 2-7 4-9 0 3 1 5 3 6-1-6 1-11 3-16z" fill="#FF6A2B"/></svg>
+    </div>
+    <div>
+      <p class="eyebrow rv">Наша історія</p>
+      <h2 class="rv" style="margin-top:22px">Кухня, де <em>немає</em> кнопки «увімкнути»</h2>
+      <p class="rv">Ми почали з однієї печі на подвір'ї старої пекарні. Сьогодні в нас три вогнища, власна камера витримки і постачальники з радіусу 150 км від Львова. Кожна страва проходить через вогонь — навіть десерт.</p>
+      <div class="facts rv"><div><b data-n="3">0</b><span>вогнища в залі</span></div><div><b data-n="14">0</b><span>фермерів-партнерів</span></div><div><b data-n="68">0</b><span>місць у залі</span></div></div>
+      <p class="sig rv">Остап Вербицький<small>ШЕФ І ЗАСНОВНИК</small></p>
+    </div>
+  </div>
+</section>
+
+<section id="menu" style="padding-top:0">
+  <div class="wrap">
+    <div class="menu-head">
+      <div><p class="eyebrow rv">Меню</p><h2 class="rv" style="margin-top:22px">Що сьогодні <em>на вогні</em></h2></div>
+      <div class="tabs rv" role="tablist" id="tabs"><span class="pill" id="pill"></span></div>
+    </div>
+    <div class="menu-grid" id="dishes" role="tabpanel" aria-live="polite"></div>
+    <p class="menu-note rv"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="#FFB347"/><path d="M8 7v4M8 4.5v.5" stroke="#FFB347" stroke-width="1.5" stroke-linecap="round"/></svg>Меню змінюється щотижня залежно від сезону та фермерів.</p>
+  </div>
+</section>
+
+<section id="fire" class="proc">
+  <div class="wrap">
+    <p class="eyebrow rv">Як ми готуємо</p>
+    <h2 class="rv" style="margin-top:22px;max-width:900px">Чотири температури <em>одного вогню</em></h2>
+    <div class="steps">
+      <div class="step rv" style="--h:1"><span class="temp">820°C</span><h3>Полум'я</h3><p>Перші хвилини на відкритому вогні дають скоринку і запах диму.</p><span class="heat"></span></div>
+      <div class="step rv" style="--h:.7"><span class="temp">380°C</span><h3>Жар</h3><p>Стейки й риба доходять на розпеченому вугіллі без поспіху.</p><span class="heat"></span></div>
+      <div class="step rv" style="--h:.45"><span class="temp">180°C</span><h3>Піч</h3><p>Хліб, овочі в глині та томлене м'ясо готуються всю ніч.</p><span class="heat"></span></div>
+      <div class="step rv" style="--h:.2"><span class="temp">90°C</span><h3>Попіл</h3><p>Буряк, цибуля й картопля печуться прямо в теплому попелі.</p><span class="heat"></span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap quotes" id="quotes">
+    <p class="eyebrow rv" style="justify-content:center">Гості про нас</p>
+    <div style="margin-top:34px;min-height:220px">
+      <div class="quote on"><blockquote>«Найкращий стейк у місті, а печений буряк з попелу я досі згадую.»</blockquote><cite>Марта, гостя ресторану</cite></div>
+      <div class="quote"><blockquote>«Сідайте біля відкритої кухні: дивитись на роботу з вогнем — окреме шоу.»</blockquote><cite>Андрій, гість ресторану</cite></div>
+      <div class="quote"><blockquote>«Справжня атмосфера: дим, тепле світло і дуже уважний сервіс.»</blockquote><cite>Ірина, гостя ресторану</cite></div>
+    </div>
+    <div class="dots" id="qd"></div>
+  </div>
+</section>
+
+<section id="book" style="padding-top:0">
+  <div class="wrap book">
+    <div class="info">
+      <p class="eyebrow rv">Бронювання</p>
+      <h2 class="rv" style="margin-top:22px">Залиште <em>місце</em> біля вогню</h2>
+      <p class="rv">Для компаній понад 8 гостей і банкетів зателефонуйте нам. Стіл тримаємо 15 хвилин від часу бронювання.</p>
+      <div class="hours rv" id="hours"></div>
+      <p class="rv" style="margin-top:26px">вул. Вигадана, 12, Львів</p>
+    </div>
+    <form class="form rv" id="form" novalidate>
+      <h3>Бронювання столу</h3>
+      <p>Підтвердимо протягом 10 хвилин у месенджері.</p>
+      <div class="f" style="margin-bottom:14px"><label>Гостей</label><div class="guests" id="guests" role="group" aria-label="Кількість гостей"></div></div>
+      <div class="row">
+        <div class="f"><label for="d">Дата</label><select id="d"></select></div>
+        <div class="f"><label for="zone">Зона</label><select id="zone"><option>Біля відкритої кухні</option><option>Основна зала</option><option>Тераса з каміном</option></select></div>
+      </div>
+      <div class="f" style="margin-bottom:14px"><label>Час</label><div class="slots" id="slots"></div><span class="err" id="slotErr"></span></div>
+      <div class="row">
+        <div class="f"><label for="nm">Ім'я</label><input id="nm" autocomplete="name"><span class="err"></span></div>
+        <div class="f"><label for="ph">Телефон</label><input id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="+380"><span class="err"></span></div>
+      </div>
+      <div class="f"><label for="cm">Побажання</label><textarea id="cm" rows="2" placeholder="День народження, алергії, дитячий стілець…"></textarea></div>
+      <button class="btn btn-f">Забронювати <svg viewBox="0 0 18 18" fill="none"><path d="M3 9h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.6"/></svg></button>
+      <div class="done" id="done" aria-live="polite"><div><svg viewBox="0 0 74 74" fill="none"><circle cx="37" cy="37" r="35" stroke="#3A2C24" stroke-width="2"/><path d="M22 38l10 10 20-22" stroke="#FFB347" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Чекаємо вас!</h3><p id="doneTxt"></p><button type="button" class="btn btn-o" id="again" style="margin-top:22px;width:auto">Нове бронювання</button></div></div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="ft">
+      <div><a href="#" class="logo">Жар</a><p style="color:var(--t2);margin-top:12px;max-width:300px">Ресторан відкритого вогню. Демо-сайт для портфоліо — заклад, адреса та відгуки вигадані.</p></div>
+      <div><h4>Адреса</h4><p>вул. Вигадана, 12<br>Львів</p></div>
+      <div><h4>Години</h4><p>Пн–Чт 12:00–23:00<br>Пт–Нд 12:00–00:00</p></div>
+      <div><h4>Соцмережі</h4><a href="#">Instagram</a><br><a href="#">Facebook</a></div>
+    </div>
+    <div class="big" aria-hidden="true">Жар</div>
+    <div class="legal"><span>© 2026 Жар. Демо-проєкт.</span><span>Дизайн і розробка — для портфоліо</span></div>
+  </div>
+</footer>
+
+<script>
+const $=id=>document.getElementById(id);const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// nav
+addEventListener('scroll',()=>$('nav').classList.toggle('s',scrollY>40),{passive:true});
+$('burger').onclick=()=>{const o=$('nav').classList.toggle('open');$('burger').setAttribute('aria-expanded',o)};
+$('menuNav').onclick=e=>{if(e.target.closest('a'))$('nav').classList.remove('open')};
+// glow
+if(!RM&&matchMedia('(pointer:fine)').matches)addEventListener('pointermove',e=>{$('glow').style.left=e.clientX+'px';$('glow').style.top=e.clientY+'px'});
+// embers
+(()=>{const c=$('embers'),x=c.getContext('2d');let W,H,P=[];const rs=()=>{W=c.width=c.offsetWidth*devicePixelRatio;H=c.height=c.offsetHeight*devicePixelRatio};rs();addEventListener('resize',rs);
+const mk=()=>({x:Math.random()*W,y:H+Math.random()*H*.3,r:(Math.random()*1.8+.5)*devicePixelRatio,v:(Math.random()*.7+.3)*devicePixelRatio,w:Math.random()*6.28,l:1});
+for(let i=0;i<90;i++){const p=mk();p.y=Math.random()*H;P.push(p)}
+const draw=()=>{x.clearRect(0,0,W,H);for(const p of P){p.y-=p.v;p.w+=.02;p.x+=Math.sin(p.w)*.4*devicePixelRatio;p.l=Math.min(1,p.y/H*1.3);if(p.y<-10)Object.assign(p,mk());x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fillStyle=`rgba(255,${120+Math.floor(p.r*30)},60,${p.l*.85})`;x.shadowBlur=12;x.shadowColor='#FF6A2B';x.fill()}if(!RM)requestAnimationFrame(draw)};draw()})();
+// reveal + counters
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target);
+  e.target.querySelectorAll('[data-n]').forEach(n=>{const to=+n.dataset.n,t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/1400);n.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)};RM?n.textContent=to:requestAnimationFrame(f)})}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+// steps heat
+const sio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.querySelector('.heat').style.transform=`scaleX(${getComputedStyle(e.target).getPropertyValue('--h')})`;sio.unobserve(e.target)}}),{threshold:.4});
+document.querySelectorAll('.step').forEach(s=>{s.querySelector('.heat').style.transform='scaleX(0)';sio.observe(s)});
+// menu
+const M={'Закуски':[['Хліб із печі','масло з копченою сіллю, смалець із цибулею','200 г',145],['Буряк з попелу','козячий сир, волоський горіх, мед','220 г',195,'хіт'],['Тартар з яловичини','жовток на вугіллі, каперси, тост','160 г',310],['Скумбрія холодного копчення','печена картопля, хрін, кріп','180 г',265]],
+'З вогню':[['Рібай 45 днів','суха витримка, соус з кісткового мозку','350 г',890,'шеф'],['Курча під цеглою','часник, лимон, чебрець','1/2 шт',420],['Ребра в дубовому диму','томляться 12 годин, глазур з вишні','450 г',560],['Стейк з цвітної капусти','тахіні, гранат, зелень','300 г',240,'веган']],
+'З печі':[['Форель з печі','масло з печених перців, лимон','1 шт',480],['Щока в глині','пюре з пастернаку, червоне вино','280 г',395],['Карпатська бринза в печі','мед, чебрець, ягоди','200 г',255],['Гарбуз з печі','рикота, гарбузове насіння','250 г',210]],
+'Десерти':[['Печена груша','морозиво на димленому молоці','220 г',190,'хіт'],['Шоколадний фондан','сіль з вогню, вершки','150 г',210],['Сирник з печі','вишневе варення, сметана','180 г',175]]};
+const tabs=$('tabs');Object.keys(M).forEach((k,i)=>tabs.insertAdjacentHTML('beforeend',`<button role="tab" aria-selected="${!i}">${k}</button>`));
+const pill=()=>{const b=tabs.querySelector('[aria-selected=true]');$('pill').style.width=b.offsetWidth+'px';$('pill').style.transform=`translateX(${b.offsetLeft-5}px)`};
+const show=k=>{$('dishes').innerHTML=M[k].map((d,i)=>`<article class="dish" style="animation-delay:${i*.07}s"><h3>${d[0]}${d[4]?`<span class="tag">${d[4]}</span>`:''}</h3><span class="pr">${d[3]} ₴</span><p>${d[1]} <span class="g">· ${d[2]}</span></p></article>`).join('')};
+tabs.onclick=e=>{const b=e.target.closest('button');if(!b)return;tabs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x===b));pill();show(b.textContent)};
+tabs.addEventListener('keydown',e=>{if(!/Arrow(Left|Right)/.test(e.key))return;const bs=[...tabs.querySelectorAll('button')],i=bs.findIndex(b=>b.getAttribute('aria-selected')==='true');const n=bs[(i+(e.key==='ArrowRight'?1:-1)+bs.length)%bs.length];n.click();n.focus()});
+show('Закуски');addEventListener('load',pill);addEventListener('resize',pill);document.fonts?.ready.then(pill);
+// quotes
+const Qs=[...document.querySelectorAll('.quote')];let qi=0;$('qd').innerHTML=Qs.map((_,i)=>`<button aria-label="Відгук ${i+1}" aria-current="${!i}"><i></i></button>`).join('');
+const q=i=>{qi=i;Qs.forEach((x,j)=>x.classList.toggle('on',j===i));$('qd').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-current',j===i))};
+$('qd').onclick=e=>{const b=e.target.closest('button');if(b)q([...$('qd').children].indexOf(b))};if(!RM)setInterval(()=>q((qi+1)%Qs.length),6000);
+// hours + open now
+const H=[['Понеділок','12:00–23:00'],['Вівторок','12:00–23:00'],['Середа','12:00–23:00'],['Четвер','12:00–23:00'],['Пʼятниця','12:00–00:00'],['Субота','12:00–00:00'],['Неділя','12:00–00:00']];
+const now=new Date(),di=(now.getDay()+6)%7;$('hours').innerHTML=H.map((h,i)=>`<div class="${i===di?'today':''}"><span>${h[0]}${i===di?' · сьогодні':''}</span><span>${h[1]}</span></div>`).join('');
+const close=di>=4?24:23,hr=now.getHours();$('openTxt').textContent=H[di][1];if(hr<12||hr>=close){$('openNow').innerHTML='<i style="background:#E5A04A;animation:none"></i>Зараз зачинено'}
+// booking
+let G=2,T=null;$('guests').innerHTML=[1,2,3,4,5,6,7,8].map(n=>`<button type="button" aria-pressed="${n===2}">${n}</button>`).join('');
+$('guests').onclick=e=>{const b=e.target.closest('button');if(!b)return;G=+b.textContent;$('guests').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));slots()};
+const ds=$('d');for(let i=0;i<14;i++){const d=new Date();d.setDate(d.getDate()+i);ds.insertAdjacentHTML('beforeend',`<option value="${i}">${i===0?'Сьогодні':i===1?'Завтра':d.toLocaleDateString('uk-UA',{weekday:'short',day:'numeric',month:'long'})}</option>`)}
+function slots(){const day=+ds.value,cur=new Date().getHours()+new Date().getMinutes()/60;const S=[];for(let h=12;h<=21.5;h+=.5)S.push(h);
+  $('slots').innerHTML=S.map(h=>{const lbl=`${Math.floor(h)}:${h%1?'30':'00'}`;const busy=((h*7+day*3+G*5)%11)<3||(day===0&&h<cur+1);return`<button type="button" ${busy?'disabled':''} aria-pressed="${T===lbl&&!busy}">${lbl}</button>`}).join('');
+  if(T&&!$('slots').querySelector('[aria-pressed=true]'))T=null}
+if(new Date().getHours()>=20)ds.value='1';ds.onchange=slots;$('zone').onchange=slots;slots();
+$('slots').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;T=b.textContent;$('slots').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('slotErr').textContent=''};
+$('form').onsubmit=e=>{e.preventDefault();let ok=true;const chk=(id,f,m)=>{const el=$(id),bad=!f(el.value);el.setAttribute('aria-invalid',bad);el.nextElementSibling.textContent=bad?m:'';if(bad&&ok){el.focus();ok=false}};
+  if(!T){$('slotErr').textContent='Оберіть час';ok=false}
+  chk('nm',v=>v.trim().length>1,"Вкажіть ім'я");chk('ph',v=>/^\+?3?8?0\d{9}$/.test(v.replace(/[\s()-]/g,'')),'Формат: +380 XX XXX XX XX');
+  if(!ok)return;$('doneTxt').textContent=`${ds.options[ds.selectedIndex].text}, ${T} · ${G} ${G===1?'гість':G<5?'гості':'гостей'} · ${$('zone').value}`;$('done').classList.add('on')};
+$('again').onclick=()=>{$('done').classList.remove('on');$('form').reset();T=null;slots()};
+</script>
+</body>
+</html>
