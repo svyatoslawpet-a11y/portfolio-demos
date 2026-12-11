@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ДЕМО · Навчальний SEO-аудит books.toscrape.com</title>
+<meta name="description" content="Навчальний технічний SEO-аудит публічного сайту-пісочниці Books to Scrape: що перевірено, що знайдено і як перевірити виправлення.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F6F8;--card:#fff;--ink:#0E1116;--mut:#5D6470;--line:#E3E6EB;--hi:#E5484D;--md:#F5A524;--lo:#3E63DD;--ok:#30A46C;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip;scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.15}
+code,.mono{font-family:"JetBrains Mono",monospace;font-size:.86em}
+code{background:#EEF0F4;border-radius:6px;padding:2px 6px;word-break:break-all}
+a{color:var(--lo)}
+.w{max-width:1120px;margin:0 auto;padding:0 24px}
+.demo{background:var(--ink);color:#fff;font-size:13.5px;text-align:center;padding:9px 16px}
+.demo b{color:#FFD166}
+header.hero{padding:56px 0 40px}
+.kick{display:inline-flex;gap:8px;align-items:center;font-size:13px;font-weight:600;color:var(--mut);background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 12px}
+.kick i{width:8px;height:8px;border-radius:50%;background:var(--md)}
+h1{font-size:clamp(32px,5vw,54px);font-weight:800;margin:18px 0 14px;max-width:880px}
+h1 span{color:var(--lo)}
+.lead{font-size:18px;color:var(--mut);max-width:760px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:22px;font-size:14px;color:var(--mut)}
+.facts b{color:var(--ink)}
+/* score */
+.top{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:20px;margin-top:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.score{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.ring{position:relative;width:180px;height:180px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:14}
+.ring .bg{stroke:#EEF0F4}.ring .fg{stroke:var(--md);stroke-linecap:round;stroke-dasharray:440;stroke-dashoffset:440;transition:stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1)}
+.ring div{position:absolute;inset:0;display:grid;place-content:center}
+.ring b{font-family:"Inter Tight";font-size:40px;font-weight:800;line-height:1}
+.ring small{color:var(--mut);font-size:13px}
+.score p{font-size:13.5px;color:var(--mut);margin-top:12px;max-width:240px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.kpi{border:1px solid var(--line);border-radius:14px;padding:16px}
+.kpi b{display:block;font-family:"Inter Tight";font-size:30px;font-weight:800;line-height:1.1}
+.kpi span{font-size:13px;color:var(--mut)}
+.kpi.h b{color:var(--hi)}.kpi.m b{color:#C47F00}.kpi.l b{color:var(--lo)}.kpi.o b{color:var(--ok)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:18px;font-size:13px;color:var(--mut)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+section{margin-top:56px}
+h2{font-size:clamp(24px,3vw,32px);font-weight:800;margin-bottom:8px}
+.sub{color:var(--mut);margin-bottom:22px;max-width:760px}
+/* filters */
+.fl{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.fl button{font:600 14px Inter;border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 14px;cursor:pointer;color:var(--ink)}
+.fl button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.fl button span{opacity:.6;margin-left:4px}
+/* issues */
+.iss{display:grid;gap:12px}
+details.is{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:box-shadow .2s}
+details.is[open]{box-shadow:0 14px 30px -22px rgba(0,0,0,.35)}
+details.is summary{list-style:none;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:14px;align-items:center;padding:18px 20px;cursor:pointer}
+details.is summary::-webkit-details-marker{display:none}
+.pr{font-size:12px;font-weight:700;padding:4px 9px;border-radius:7px;white-space:nowrap}
+.pr.h{background:#FFE5E6;color:#B4232A}.pr.m{background:#FFF1D6;color:#8F5B00}.pr.l{background:#E6ECFF;color:#2B4BB5}
+.is h3{font-size:17px;font-weight:700}
+.is .n{font-family:"Inter Tight";font-weight:800;font-size:15px;color:var(--mut);white-space:nowrap}
+.chev{width:20px;height:20px;transition:transform .25s;color:var(--mut)}
+details[open] .chev{transform:rotate(180deg)}
+.body{padding:0 20px 20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.body>div{background:var(--bg);border-radius:12px;padding:14px 16px;font-size:14.5px}
+.body h4{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
+.body ul{padding-left:18px}.body li{margin:3px 0}
+/* good */
+.good{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.good div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;gap:12px;font-size:14.5px}
+.good svg{flex:none;width:22px;height:22px;color:var(--ok)}
+.good b{display:block}
+/* method / table */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mut);font-weight:600;font-size:13px}
+td:last-child{text-align:right;font-weight:600;white-space:nowrap}
+.meth td{white-space:normal!important;text-align:left!important}.meth td:first-child{color:var(--mut);width:34%}
+.bar{height:8px;border-radius:4px;background:#EEF0F4;margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:4px;transform-origin:left;transform:scaleX(0);transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.in .bar i{transform:scaleX(1)}
+pre{background:#0E1116;color:#D7DCE4;border-radius:14px;padding:16px 18px;overflow-x:auto;font:13px/1.6 "JetBrains Mono",monospace}
+pre .c{color:#7D8590}
+.plan{counter-reset:s;display:grid;gap:10px}
+.plan li{list-style:none;counter-increment:s;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px 14px 56px;position:relative;font-size:15px}
+.plan li::before{content:counter(s);position:absolute;left:16px;top:13px;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:700 13px Inter}
+.plan li small{display:block;color:var(--mut);font-size:13.5px}
+.note{background:#FFF8E6;border:1px solid #F6DFA6;border-radius:14px;padding:16px 18px;font-size:14.5px;margin-top:20px}
+footer{margin-top:64px;padding:28px 0 40px;border-top:1px solid var(--line);color:var(--mut);font-size:13.5px}
+:focus-visible{outline:3px solid var(--lo);outline-offset:2px}
+@media (max-width:900px){.top,.two{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.body,.good{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.w{padding:0 16px}details.is summary{grid-template-columns:minmax(0,1fr) auto;padding:16px}details.is summary .pr{grid-column:1/-1;justify-self:start}details.is summary .n{display:none}.body{padding:0 16px 16px}.card{padding:18px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.bar i{transform:scaleX(1)}}
+</style>
+</head>
+<body>
+<div class="demo"><b>ДЕМО</b> · Навчальний аудит публічного сайту-пісочниці. Не клієнтська робота, правки на сайт не впроваджувались.</div>
+
+<header class="hero"><div class="w">
+  <span class="kick"><i></i>Технічний SEO-аудит · 11 грудня 2026</span>
+  <h1>Аудит каталогу <span>books.toscrape.com</span></h1>
+  <p class="lead">Books to Scrape — публічний навчальний сайт-каталог книжок, створений для тренування парсингу. Я перевірив його так, ніби це справжній інтернет-магазин: що заважає пошуковикам правильно його індексувати і що варто виправити першим.</p>
+  <div class="facts"><span>Просканованих сторінок: <b>160</b></span><span>Знайдено внутрішніх URL: <b>975</b></span><span>Помилок сервера: <b>0</b></span><span>Медіанна відповідь: <b>0,42 с</b></span></div>
+</div></header>
+
+<main class="w">
+  <div class="top">
+    <div class="card score">
+      <div class="ring" aria-label="Пройдено 8 перевірок із 17"><svg viewBox="0 0 160 160"><circle class="bg" cx="80" cy="80" r="70"/><circle class="fg" id="fg" cx="80" cy="80" r="70"/></svg><div><b id="sc">8/17</b><small>перевірок пройдено</small></div></div>
+      <p>База зроблена добре, але індексацію плутають дублі й порожні мета-теги.</p>
+    </div>
+    <div class="card">
+      <div class="kpis">
+        <div class="kpi h"><b>4</b><span>високий пріоритет</span></div>
+        <div class="kpi m"><b>3</b><span>середній пріоритет</span></div>
+        <div class="kpi l"><b>2</b><span>низький пріоритет</span></div>
+        <div class="kpi o"><b>8</b><span>перевірок пройдено</span></div>
+      </div>
+      <div class="legend"><span><i style="background:var(--hi)"></i>Високий — впливає на індексацію</span><span><i style="background:var(--md)"></i>Середній — впливає на кліки з пошуку</span><span><i style="background:var(--lo)"></i>Низький — дрібні покращення</span></div>
+      <table style="margin-top:18px" aria-label="Покриття вибірки"><thead><tr><th>Тип сторінки</th><th></th><th>Сторінок</th></tr></thead><tbody id="cov"></tbody></table>
+    </div>
+  </div>
+
+  <section id="issues">
+    <h2>Що знайдено</h2>
+    <p class="sub">Кожен пункт — що саме не так, на скількох сторінках і як це виправити. Цифри — з вибірки 160 сторінок, приклади — реальні URL сайту.</p>
+    <div class="fl" id="fl" role="group" aria-label="Фільтр за пріоритетом">
+      <button aria-pressed="true" data-f="all">Усі <span>9</span></button>
+      <button aria-pressed="false" data-f="h">Високий <span>4</span></button>
+      <button aria-pressed="false" data-f="m">Середній <span>3</span></button>
+      <button aria-pressed="false" data-f="l">Низький <span>2</span></button>
+    </div>
+    <div class="iss" id="iss"></div>
+  </section>
+
+  <section>
+    <h2>Що зроблено добре</h2>
+    <p class="sub">Ці перевірки сайт проходить — їх не треба чіпати.</p>
+    <div class="good" id="good"></div>
+  </section>
+
+  <section>
+    <h2>Що виправляти першим</h2>
+    <ol class="plan">
+      <li>Прибрати дублі головної та вибрати одну версію сайту<small>Редирект 301 з /index.html і /catalogue/page-1.html на /, з http на https; canonical на кожній сторінці.</small></li>
+      <li>Додати robots.txt і sitemap.xml<small>Карта сайту з усіма 1000 книжками й 50 категоріями, посилання на неї — у robots.txt.</small></li>
+      <li>Унікальні title і description для сторінок пагінації й категорій<small>Наприклад: «Книжки — сторінка 2 з 50 | Books to Scrape».</small></li>
+      <li>Скоротити description книжок до ~150–160 символів<small>Перше речення опису + ціна чи наявність.</small></li>
+      <li>Розмітка Product/Book і Open Graph<small>Ціна, наявність, рейтинг у видачі та гарні прев’ю в месенджерах.</small></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Як перевірити виправлення</h2>
+    <div class="two">
+      <div>
+        <p class="sub" style="margin-bottom:12px">Після правок досить кількох команд у терміналі — кожна повинна повернути очікуваний результат.</p>
+<pre><span class="c"># 1. robots.txt і карта сайту мають віддавати 200</span>
+curl -sI http://books.toscrape.com/robots.txt
+curl -sI http://books.toscrape.com/sitemap.xml
+
+<span class="c"># 2. дублі головної — редирект 301 на /</span>
+curl -sI http://books.toscrape.com/index.html
+curl -sI http://books.toscrape.com/catalogue/page-1.html
+
+<span class="c"># 3. http → https</span>
+curl -sI http://books.toscrape.com/ | grep -i location
+
+<span class="c"># 4. canonical і description на сторінці</span>
+curl -s http://books.toscrape.com/catalogue/page-2.html \
+ | grep -iE 'canonical|name="description"'</pre>
+      </div>
+      <div class="card">
+        <h3 style="font-size:18px;margin-bottom:10px">Чек-лист повторної перевірки</h3>
+        <table><tbody>
+          <tr><td>robots.txt / sitemap.xml</td><td>200, не 404</td></tr>
+          <tr><td>/index.html, /catalogue/page-1.html</td><td>301 → /</td></tr>
+          <tr><td>http://</td><td>301 → https://</td></tr>
+          <tr><td>Сторінки з canonical</td><td>160 / 160</td></tr>
+          <tr><td>Однакові title</td><td>0</td></tr>
+          <tr><td>Порожні description</td><td>0</td></tr>
+          <tr><td>Description &gt; 160 символів</td><td>0</td></tr>
+          <tr><td>Розмітка Product (Rich Results Test)</td><td>без помилок</td></tr>
+        </tbody></table>
+        <p style="font-size:13.5px;color:var(--mut);margin-top:12px">Розмітку зручно перевірити в Google Rich Results Test, індексацію — у Google Search Console після додавання sitemap.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Як проводилась перевірка</h2>
+    <div class="two">
+      <div class="card">
+        <table class="meth"><tbody>
+          <tr><td>Дата</td><td>11.12.2026</td></tr>
+          <tr><td>Інструмент</td><td>власний скрипт-краулер (Python) + curl</td></tr>
+          <tr><td>Вибірка</td><td>160 сторінок: головна, 41 сторінка каталогу, 51 категорія, 66 книжок</td></tr>
+          <tr><td>Пауза між запитами</td><td>0,25 с</td></tr>
+          <tr><td>Що збиралось</td><td>код відповіді, title, description, H1, canonical, мета robots, lang, viewport, alt у картинках, JSON-LD, Open Graph, заголовки сервера</td></tr>
+        </tbody></table>
+      </div>
+      <div>
+        <p class="sub">Аудит технічний: тут немає аналізу ключових слів, конкурентів чи посилань — для сайту-пісочниці вони не мають сенсу. Цифри стосуються вибірки, на всьому сайті (≈1100 сторінок) кількість проблемних сторінок буде пропорційно більшою.</p>
+        <div class="note"><b>Важливо.</b> Це навчальний демо-аудит публічного сайту, зроблений для портфоліо. Сайт не мій і не клієнтський, правки не впроваджувались, тож тут немає «результатів» на кшталт росту трафіку — лише знахідки й план.</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="w">ДЕМО · Навчальний SEO-аудит для портфоліо · Об’єкт: <a href="http://books.toscrape.com/" rel="nofollow noopener" target="_blank">books.toscrape.com</a> — публічна пісочниця для тренування парсингу.</div></footer>
+
+<script>
+const S='http://books.toscrape.com/';
+const ISS=[
+ ['h','Немає robots.txt і sitemap.xml','обидва 404',
+  [`<code>${S}robots.txt</code> → 404`,`<code>${S}sitemap.xml</code> → 404`],
+  'Пошуковик сам шукає всі ~1100 сторінок через посилання і не знає, які з них головні. На великих каталогах частина товарів індексується із запізненням.',
+  ['Створити robots.txt з посиланням на карту сайту','Згенерувати sitemap.xml: 1000 книжок, 50 категорій, сторінки каталогу','Додати sitemap у Google Search Console']],
+ ['h','Головна доступна за трьома адресами','3 URL — 1 сторінка',
+  [`<code>${S}</code>`,`<code>${S}index.html</code>`,`<code>${S}catalogue/page-1.html</code>`,'усі три — 200, однаковий title і H1'],
+  'Пошуковик бачить три однакові сторінки і сам вирішує, яку показувати. Вага посилань розпорошується між дублями.',
+  ['301-редирект з /index.html і /catalogue/page-1.html на /','У пагінації посилання «1» вести на /']],
+ ['h','Сайт відкривається і по http, і по https без редиректу','2 версії сайту',
+  [`<code>http://books.toscrape.com/</code> → 200`,`<code>https://books.toscrape.com/</code> → 200`,'редиректу між ними немає'],
+  'Ще один шар дублів: кожна сторінка існує у двох версіях. Браузери позначають http-версію як «Не захищено».',
+  ['Обрати https як основну версію','Налаштувати 301 з http на https для всіх URL']],
+ ['h','Немає canonical на жодній сторінці','0 / 160',
+  ['тег <code>&lt;link rel="canonical"&gt;</code> відсутній на всіх 160 перевірених сторінках'],
+  'Разом із дублями вище це головна причина плутанини: сайт ніде не підказує пошуковику, яка адреса правильна.',
+  ['Додати canonical з абсолютним https-URL на кожну сторінку','Для сторінок пагінації — canonical на саму себе']],
+ ['m','Однаковий title на 43 сторінках','43 / 160',
+  ['«All products | Books to Scrape - Sandbox» — на головній, /index.html і всіх 41 сторінці каталогу',`наприклад <code>${S}catalogue/page-2.html</code>`],
+  'У видачі ці сторінки виглядають однаково, пошуковик вважає їх майже дублями і показує одну.',
+  ['Додати номер сторінки: «Усі книжки — сторінка 2 з 50 | Books to Scrape»','Для головної — окремий title з описом каталогу']],
+ ['m','Порожній meta description на 94 сторінках','94 / 160',
+  ['<code>&lt;meta name="description" content=""&gt;</code> — на головній, усіх сторінках каталогу і всіх 51 категорії',`наприклад <code>${S}catalogue/category/books/mystery_3/index.html</code>`],
+  'Google сам вибирає шматок тексту сторінки для сніпета — часто це меню чи ціни, а не опис. Через це менше кліків із пошуку.',
+  ['Шаблон для категорій: «Книжки жанру Mystery — N видань з цінами й наявністю»','Шаблон для головної й пагінації']],
+ ['m','Description книжок — весь опис товару','66 / 66 довші за 160 символів',
+  ['довжина від 256 до 4 374 символів',`найдовший — <code>${S}catalogue/the-torch-is-passed-a-harding-family-story_945/index.html</code>`],
+  'У видачі обрізається на ~160 символах, решта не працює. Довгий опис часто ще й починається з цитат рецензій, а не з суті.',
+  ['Брати перше речення опису + ціну й наявність','Обмежити ~150–160 символами']],
+ ['l','Немає структурованих даних і Open Graph','0 / 160',
+  ['JSON-LD (Product, Book, BreadcrumbList) — немає на жодній сторінці','теги og:title / og:image — немає'],
+  'Без розмітки у видачі не показуються ціна, наявність і рейтинг. Без Open Graph посилання в Telegram чи Facebook виглядають порожньо.',
+  ['JSON-LD Product з ціною, наявністю, рейтингом','BreadcrumbList для хлібних крихт','og:title, og:description, og:image з обкладинкою']],
+ ['l','Довгі title і нестандартна мета robots','29 title > 60 символів',
+  ['title до 203 символів через повні назви книжок + «| Books to Scrape - Sandbox»','<code>&lt;meta name="robots" content="NOARCHIVE,NOCACHE"&gt;</code> на всіх сторінках — «NOCACHE» не є стандартною директивою','статика й картинки без заголовка Cache-Control'],
+  'Довгі title обрізаються у видачі. Нестандартна директива просто ігнорується, але засмічує код. Без Cache-Control браузер частіше перепитує файли.',
+  ['Скорочувати назву в title, хвіст «- Sandbox» прибрати','Лишити лише стандартні директиви robots','Додати Cache-Control для /static/ і /media/']]
+];
+const lab={h:'Високий',m:'Середній',l:'Низький'};
+const chev='<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>';
+document.getElementById('iss').innerHTML=ISS.map((x,i)=>`<details class="is" data-p="${x[0]}" ${i===0?'open':''}><summary><span class="pr ${x[0]}">${lab[x[0]]}</span><h3>${x[1]}</h3><span class="n">${x[2]}</span>${chev}</summary>
+<div class="body"><div><h4>Що знайдено</h4><ul>${x[3].map(l=>`<li>${l}</li>`).join('')}</ul></div><div><h4>Чому це важливо</h4>${x[4]}</div><div><h4>Як виправити</h4><ul>${x[5].map(l=>`<li>${l}</li>`).join('')}</ul></div></div></details>`).join('');
+document.getElementById('fl').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#fl button').forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('.is').forEach(d=>d.hidden=b.dataset.f!=='all'&&d.dataset.p!==b.dataset.f)};
+
+const GOOD=[['Усі сторінки відповідають 200','160 з 160, жодної помилки сервера'],['Правильна сторінка 404','неіснуюча адреса повертає код 404'],['Один H1 на сторінці','на всіх 160 сторінках рівно один H1'],['Alt у всіх картинках','1 838 зображень, у кожного є alt з назвою книжки'],['Мобільний viewport','тег viewport є на всіх сторінках'],['Мова сторінки','lang="en-us" на всіх сторінках'],['Стиснення','сервер віддає HTML зі стисненням Brotli'],['Швидка відповідь','медіана 0,42 с, максимум 0,57 с']];
+const ok='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg>';
+document.getElementById('good').innerHTML=GOOD.map(g=>`<div>${ok}<span><b>${g[0]}</b>${g[1]}</span></div>`).join('');
+
+const COV=[['Сторінки каталогу (пагінація)',41,'#3E63DD'],['Категорії',51,'#30A46C'],['Книжки',66,'#F5A524'],['Головна + /index.html',2,'#0E1116']];
+document.getElementById('cov').innerHTML=COV.map(c=>`<tr><td>${c[0]}<div class="bar"><i style="width:${c[1]/66*100}%;background:${c[2]}"></i></div></td><td></td><td>${c[1]}</td></tr>`).join('');
+
+addEventListener('load',()=>{document.getElementById('fg').style.strokeDashoffset=440-440*8/17;document.querySelector('.top').classList.add('in')});
+</script>
+</body>
+</html>
