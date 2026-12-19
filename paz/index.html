@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Паз — 3D-конструктор меблів за вашими розмірами</title>
+<meta name="description" content="Демо-проєкт: зберіть стелаж, шафу чи тумбу в 3D, одразу побачте ціну, креслення і розкрій деталей.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2317231d'/%3E%3Cpath d='M7 8h18v16h-5v-7h-8v7H7z' fill='%23ffd84a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<section id="stage" aria-label="3D-перегляд">
+  <div id="gl"></div>
+  <svg id="dims" aria-hidden="true"></svg>
+  <div class="lb" aria-hidden="true"><b id="l-w"></b><b id="l-h"></b><b id="l-d"></b></div>
+  <button class="grip gw" id="g-w" type="button" aria-label="Потягніть, щоб змінити ширину"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></button>
+  <button class="grip gh" id="g-h" type="button" aria-label="Потягніть, щоб змінити висоту"><svg viewBox="0 0 24 24"><path d="M7 8l5-5 5 5M7 16l5 5 5-5"/></svg></button>
+  <header>
+    <h1><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 5h26v22h-7V16H10v11H3z"/></svg>Паз</h1>
+    <div id="presets" role="radiogroup" aria-label="Готові моделі"></div>
+    <p class="demo">Демо</p>
+  </header>
+  <div class="tools" role="toolbar" aria-label="Перегляд">
+    <button id="t-open" type="button" aria-pressed="false">Відчинити</button>
+    <button id="t-ex" type="button" aria-pressed="false">Розібрати</button>
+    <button id="t-led" type="button" aria-pressed="false">Підсвітка</button>
+    <button id="t-eve" type="button" aria-pressed="false">Вечір</button>
+    <button id="t-dim" type="button" aria-pressed="true">Розміри</button>
+  </div>
+  <p class="nogl-msg">Браузер не зміг запустити 3D. Розміри, ціна та креслення працюють і без нього.</p>
+</section>
+<aside aria-label="Налаштування">
+  <div class="scroll">
+    <section id="cell">
+      <p class="hint">Натисніть на будь-яку комірку в меблях, щоб поставити дверцята, шухляди чи штангу.</p>
+      <div class="ed">
+        <h2 id="cell-t"></h2><p class="sub" id="cell-s"></p>
+        <div id="types" role="radiogroup" aria-label="Наповнення комірки"></div>
+        <div class="row"><span>Комірок у секції</span><div class="step" id="rows"><button type="button" data-d="-1" aria-label="Прибрати цю комірку">−</button><output></output><button type="button" data-d="1" aria-label="Додати комірку">+</button></div></div>
+      </div>
+    </section>
+    <section>
+      <h2>Розмір</h2>
+      <div class="sl"><label for="r-w">Ширина</label><input type="range" id="r-w"><span><input type="number" id="n-w" aria-label="Ширина, см"> см</span></div>
+      <div class="sl"><label for="r-h">Висота</label><input type="range" id="r-h"><span><input type="number" id="n-h" aria-label="Висота, см"> см</span></div>
+      <div class="sl"><label for="r-d">Глибина</label><input type="range" id="r-d"><span><input type="number" id="n-d" aria-label="Глибина, см"> см</span></div>
+      <div class="row"><span>Кількість секцій<small id="cols-note"></small></span><div class="step" id="cols"><button type="button" data-d="-1" aria-label="Менше секцій">−</button><output></output><button type="button" data-d="1" aria-label="Більше секцій">+</button></div></div>
+    </section>
+    <section><h2>Корпус</h2><div class="sw" id="body" role="radiogroup" aria-label="Матеріал корпусу"></div></section>
+    <section><h2>Фасади</h2><div class="sw" id="front" role="radiogroup" aria-label="Матеріал фасадів"></div></section>
+    <section><h2>Опора</h2><div class="seg" id="base" role="radiogroup" aria-label="Опора"></div>
+      <label class="ck"><input type="checkbox" id="back">Задня стінка</label>
+      <label class="ck"><input type="checkbox" id="fill">Показати речі на полицях</label></section>
+    <section><h2>Колір стіни</h2><div class="sw wl" id="wall" role="radiogroup" aria-label="Колір стіни"></div></section>
+    <section><details><summary>З чого складається ціна</summary><table id="bill"></table><p class="sub">Ціни умовні, для демонстрації розрахунку.</p></details></section>
+  </div>
+  <footer><div><strong id="price"></strong><span id="meta"></span></div><button class="cta" type="button" data-spec>Креслення</button></footer>
+</aside>
+</main>
+<dialog id="spec" aria-labelledby="sp-t">
+  <div class="in">
+    <button id="close" type="button" aria-label="Закрити"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    <h2 id="sp-t">Креслення і розкрій</h2>
+    <div class="top"><div id="draw"></div><dl id="sum"></dl></div>
+    <div class="tw"><table id="cut"><thead><tr><th>№</th><th>Деталь</th><th>Розмір, мм</th><th>Шт.</th><th>Матеріал</th></tr></thead><tbody></tbody></table></div>
+    <div class="act"><button class="cta" id="send" type="button">Надіслати майстерні</button><button type="button" id="csv">Завантажити CSV</button><button type="button" id="print">Друк або PDF</button><button type="button" data-link>Копіювати посилання</button></div>
+    <p id="sent" role="status" hidden>Це демо, тому заявка нікуди не пішла. У робочому проєкті майстерня отримала б це креслення, розкрій і посилання на модель у Telegram або CRM.</p>
+  </div>
+</dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>
