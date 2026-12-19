@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Шухляда: меблі на замовлення</title>
+<meta name="description" content="Демо-сайт меблевої майстерні: роботи, орієнтовна ціна за розміром, етапи й заявка на замір.">
+<meta property="og:title" content="Шухляда: меблі на замовлення"><meta property="og:description" content="Демо-сайт меблевої майстерні"><meta property="og:image" content="https://svyatoslawpet-a11y.github.io/portfolio-demos/shuhliada/img/herom.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='5' fill='%231d5f80'/><path d='M6 7h20v8H6zM6 17h20v8H6z' fill='%23f4c542'/><path d='M13 11h6M13 21h6' stroke='%23132a36' stroke-width='2'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;650&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head><body>
+<a class="skip" href="#roboty">До робіт</a>
+<p class="demo">Демо-сайт для портфоліо: майстерня вигадана, ціни умовні, зображення згенеровані в 3D</p>
+<header><a class="logo" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v7H3zM3 13h18v7H3z"/><path d="M9.500 7.500h5M9.500 16.500h5"/></svg>Шухляда</a><nav aria-label="Головне меню"><a href="#roboty">Роботи</a><a href="#tsina">Ціна</a><a href="#yak">Як працюємо</a></nav><a class="b" href="#zamir">Замовити замір</a></header>
+<main id="top">
+<section class="hero"><picture><source media="(max-width:860px)" srcset="img/herom.jpg"><img src="img/hero.jpg" width="2000" height="1150" alt="Дубова книжкова шафа з шухлядами біля синьої стіни" fetchpriority="high"></picture>
+<div><h1>Меблі за розміром вашої стіни</h1><p>Шафи, стелажі, тумби й передпокої на замовлення. Приїдемо, поміряємо, зробимо й зберемо.</p><p class="r"><a class="b" href="#zamir">Замовити замір</a><a class="g" href="#tsina">Дізнатися ціну</a></p></div></section>
+<section id="roboty"><h2>Роботи</h2><div class="f" role="group" aria-label="Показати роботи" id="f"></div><div class="w" id="w"></div></section>
+<section id="tsina" class="calc"><div class="pic"><img id="ci" src="img/garderob.jpg" width="1200" height="900" alt=""><p>На фото один із варіантів</p></div>
+<form id="c"><h2>Скільки це коштує</h2><fieldset><legend>Що потрібно</legend><div class="ch" id="ct"></div></fieldset>
+<label for="cw">Ширина <output id="cwo"></output></label><input type="range" id="cw" step="50">
+<fieldset><legend>Матеріал</legend><div class="ch" id="cm"></div></fieldset>
+<p class="sum"><span>Орієнтовно</span><b id="cp" aria-live="polite"></b><span id="cd"></span></p>
+<p class="r"><button class="b" type="button" id="cs">Надіслати цей розрахунок</button><a class="g" id="cl" href="../paz/">Зібрати в 3D</a></p></form></section>
+<section id="yak" class="yak"><div><h2>Як працюємо</h2><ol><li><b>Замір</b>Приїжджаємо, міряємо стіну й питаємо, що там стоятиме.</li><li><b>Проєкт і кошторис</b>Показуємо меблі в 3D і називаємо точну ціну до початку роботи.</li><li><b>Виготовлення</b>Ріжемо, кромкуємо, збираємо шухляди. Зазвичай 2–4 тижні.</li><li><b>Монтаж</b>Привозимо, кріпимо до стіни, регулюємо дверцята й прибираємо.</li></ol></div><img src="img/detali.jpg" width="1200" height="900" loading="lazy" alt="Комод, розібраний на деталі: боковини, полиці, шухляди й дверцята"></section>
+<section class="faq"><h2>Часті питання</h2><div><details open><summary>Чи зміниться ціна після заміру?</summary><p>Може змінитися, бо ми врахуємо нерівні стіни, розетки й фурнітуру. Після підпису кошторису ціна вже не змінюється.</p></details><details><summary>Чи можна зробити шафу в нішу або під скіс?</summary><p>Так. Для ніш робимо доборні планки, щоб не було щілин, а під скіс ріжемо корпус за вашим кутом.</p></details><details><summary>Що потрібно підготувати до заміру?</summary><p>Звільніть стіну, наскільки можете, і покажіть, де проходять труби та проводка. Фото схожих меблів теж допоможе.</p></details></div></section>
+<section id="zamir" class="zamir"><div><h2>Замовити замір</h2><p>Залиште телефон, і майстер домовиться з вами про зручний день.</p></div>
+<form id="z" novalidate><label for="zn">Як вас звати<input id="zn" autocomplete="off" required></label><label for="zt">Телефон<input id="zt" type="tel" inputmode="tel" autocomplete="off" placeholder="0XX XXX XX XX" required aria-describedby="ze"></label><label class="full" for="zm">Що потрібно зробити<textarea id="zm" rows="3" placeholder="Наприклад, шафа в коридор, 180 см"></textarea></label><p id="ze" class="err" role="alert"></p><button class="b">Надіслати заявку</button><p class="n">У демо заявка нікуди не надсилається.</p></form><div id="zo" class="ok" tabindex="-1" hidden></div></section>
+</main><footer><span>Шухляда, меблева майстерня (демо)</span><a href="../">Інші демо-роботи</a></footer>
+<script type="module" src="app.js"></script></body></html>
